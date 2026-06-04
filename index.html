@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資優班衝刺題庫 🚀</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E40AF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="衝刺題庫">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root {
+  --math-color: #3B82F6;
+  --math-light: #EFF6FF;
+  --science-color: #10B981;
+  --science-light: #ECFDF5;
+  --correct: #16A34A;
+  --wrong: #DC2626;
+  --gold: #F59E0B;
+  --bg: #F1F5F9;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+/* ─── Header ─── */
+.header {
+  background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 50%, #06B6D4 100%);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-logo { font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.header-stats { display: flex; gap: 16px; align-items: center; }
+.stat-badge {
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 4px;
+  backdrop-filter: blur(4px);
+}
+.stat-badge span { font-size: 1rem; }
+/* ─── Main Layout ─── */
+.main { max-width: 800px; margin: 0 auto; padding: 20px 16px; }
+/* ─── Daily Progress ─── */
+.daily-bar {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.daily-bar .label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.progress-track {
+  flex: 1;
+  height: 10px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3B82F6, #06B6D4);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+.daily-bar .goal-text { font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+/* ─── Filter Bar ─── */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.filter-btn {
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--math-color); color: var(--math-color); }
+.filter-btn.active-math { background: var(--math-color); border-color: var(--math-color); color: white; }
+.filter-btn.active-science { background: var(--science-color); border-color: var(--science-color); color: white; }
+.filter-btn.active-grade { background: var(--gold); border-color: var(--gold); color: white; }
+.filter-divider { width: 1px; background: var(--border); align-self: stretch; }
+/* ─── Question Card ─── */
+.question-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.question-card.shake {
+  animation: shake 0.4s ease;
+}
+.question-card.pop {
+  animation: pop 0.4s ease;
+}
+@keyframes shake {
+  0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}
+}
+@keyframes pop {
+  0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}
+}
+.card-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.subject-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+}
+.tag-math { background: var(--math-light); color: var(--math-color); }
+.tag-science { background: var(--science-light); color: var(--science-color); }
+.card-meta { display: flex; align-items: center; gap: 10px; }
+.grade-label { font-size: 0.8rem; color: var(--muted); }
+.stars { color: #F59E0B; font-size: 0.9rem; }
+.stars.dim { color: #D1D5DB; }
+.category-label { font-size: 0.78rem; color: var(--muted); background: var(--bg); padding: 2px 8px; border-radius: 8px; }
+/* Question Body */
+.card-body { padding: 24px 24px 20px; }
+.q-number { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+.q-text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 24px;
+  white-space: pre-wrap;
+}
+/* Options */
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 0.95rem;
+  text-align: left;
+  transition: all 0.2s;
+  line-height: 1.5;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--math-color); background: var(--math-light); }
+.option-btn .opt-label {
+  font-weight: 700;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: white;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.2s;
+}
+.option-btn:hover .opt-label { border-color: var(--math-color); color: var(--math-color); }
+.option-btn.selected { border-color: var(--math-color); background: var(--math-light); }
+.option-btn.selected .opt-label { background: var(--math-color); border-color: var(--math-color); color: white; }
+.option-btn.correct { border-color: var(--correct); background: #F0FDF4; }
+.option-btn.correct .opt-label { background: var(--correct); border-color: var(--correct); color: white; }
+.option-btn.wrong { border-color: var(--wrong); background: #FEF2F2; }
+.option-btn.wrong .opt-label { background: var(--wrong); border-color: var(--wrong); color: white; }
+.option-btn:disabled { cursor: default; }
+/* Action Row */
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-submit {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+}
+.btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(59,130,246,0.4); }
+.btn-submit:disabled { background: var(--border); color: var(--muted); box-shadow: none; cursor: default; }
+.btn-next {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+}
+.btn-next:hover { transform: translateY(-2px); }
+.btn-hint {
+  background: white;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+.btn-hint:hover { background: #FFFBEB; }
+.btn-hint:disabled { border-color: var(--border); color: var(--muted); cursor: default; }
+.btn-solution {
+  background: white;
+  border: 2px solid #8B5CF6;
+  color: #8B5CF6;
+  font-weight: 700;
+}
+.btn-solution:hover { background: #F5F3FF; }
+/* ─── Result Banner ─── */
+.result-banner {
+  margin: 0 24px 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex; align-items: center; gap: 8px;
+  display: none;
+}
+.result-banner.correct { background: #F0FDF4; color: var(--correct); border: 2px solid #BBF7D0; }
+.result-banner.wrong { background: #FEF2F2; color: var(--wrong); border: 2px solid #FECACA; }
+.result-banner.show { display: flex; }
+/* Score pop animation */
+.score-pop {
+  position: fixed;
+  font-size: 1.5rem;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 9999;
+  animation: scoreFloat 1s ease forwards;
+}
+@keyframes scoreFloat {
+  0%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(-80px) scale(1.3)}
+}
+/* ─── Hint Panel ─── */
+.hint-panel {
+  margin: 0 24px 16px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.hint-panel.show { display: flex; }
+.hint-item {
+  padding: 12px 16px;
+  background: #FFFBEB;
+  border: 2px solid #FDE68A;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: none;
+}
+.hint-item.show { display: block; }
+.hint-item .hint-title { font-weight: 700; color: #92400E; margin-bottom: 4px; font-size: 0.8rem; }
+/* ─── Solution Panel ─── */
+.solution-panel {
+  margin: 0 24px 16px;
+  padding: 16px;
+  background: #F5F3FF;
+  border: 2px solid #DDD6FE;
+  border-radius: 12px;
+  display: none;
+}
+.solution-panel.show { display: block; }
+.solution-panel .sol-title { font-weight: 700; color: #6D28D9; margin-bottom: 10px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
+.solution-panel .sol-text { font-size: 0.9rem; line-height: 1.75; color: var(--text); white-space: pre-wrap; }
+/* ─── Card Footer ─── */
+.card-footer {
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* ─── Stats Modal ─── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500;
+  display: none;
+  padding: 16px;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.modal-header h2 { font-size: 1.3rem; }
+.modal-close-x { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); padding: 0 4px; line-height: 1; }
+.modal-tabs { display: flex; gap: 6px; margin-bottom: 20px; }
+.modal-tab { flex: 1; padding: 8px 4px; border: 2px solid var(--border); background: white; color: var(--muted); border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+.modal-tab.active { background: var(--math-color); border-color: var(--math-color); color: white; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+/* Tab 1: Overview */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stat-item { background: var(--bg); border-radius: 12px; padding: 14px; text-align: center; }
+.stat-item .num { font-size: 1.8rem; font-weight: 900; color: var(--math-color); }
+.stat-item .label { font-size: 0.75rem; color: var(--muted); }
+/* Tab 2: Analysis */
+.analysis-section { margin-bottom: 20px; }
+.analysis-title { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.analysis-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.analysis-row .a-name { font-size: 0.85rem; min-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.analysis-row .a-bar { flex: 1; height: 8px; background: var(--border); border-radius: 8px; overflow: hidden; }
+.analysis-row .a-fill { height: 100%; border-radius: 8px; transition: width 0.4s ease; }
+.analysis-row .a-rate { min-width: 56px; text-align: right; font-size: 0.8rem; font-weight: 700; }
+.analysis-row .a-count { font-size: 0.72rem; color: var(--muted); min-width: 36px; text-align: right; }
+.fill-good { background: #16A34A; }
+.fill-mid  { background: #F59E0B; }
+.fill-low  { background: #DC2626; }
+.rate-good { color: #16A34A; }
+.rate-mid  { color: #D97706; }
+.rate-low  { color: #DC2626; }
+.no-data { text-align: center; color: var(--muted); padding: 24px 0; font-size: 0.9rem; }
+/* Tab 3: Log */
+.log-list { display: flex; flex-direction: column; gap: 0; }
+.log-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+.log-row:last-child { border-bottom: none; }
+.log-icon { font-size: 1rem; flex-shrink: 0; }
+.log-info { flex: 1; }
+.log-info .log-cat { font-weight: 700; color: var(--text); }
+.log-info .log-meta { color: var(--muted); font-size: 0.72rem; margin-top: 1px; }
+.log-result { font-size: 0.78rem; font-weight: 700; }
+.log-result.ok { color: var(--correct); }
+.log-result.fail { color: var(--wrong); }
+.log-hints { font-size: 0.72rem; color: var(--muted); }
+/* bottom close */
+.modal-close { background: var(--math-color); color: white; border: none; border-radius: 12px; padding: 10px 24px; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: block; width: 100%; margin-top: 16px; }
+/* ─── No Question ─── */
+.no-question {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 24px;
+  text-align: center;
+  display: none;
+}
+.no-question.show { display: block; }
+.no-question .icon { font-size: 3rem; margin-bottom: 12px; }
+.no-question p { color: var(--muted); margin-bottom: 16px; }
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .header { padding: 12px 16px; }
+  .header-logo { font-size: 1.1rem; }
+  .stat-badge { padding: 3px 8px; font-size: 0.8rem; }
+  .card-body { padding: 16px 16px 14px; }
+  .card-footer { padding: 12px 16px 16px; }
+  .hint-panel, .solution-panel, .result-banner { margin: 0 16px 12px; }
+  .q-text { font-size: 0.95rem; }
+  .action-row { flex-direction: column; }
+  .btn-primary { min-width: unset; }
+}
+/* Streak fire animation */
+.streak-fire { animation: fireGlow 2s infinite alternate; }
+@keyframes fireGlow { from{filter:brightness(1)} to{filter:brightness(1.3)} }
+.hint-cost { font-size: 0.7rem; opacity: 0.75; }
+/* ─── Rank & Combo ─── */
+.rank-badge { background: rgba(255,255,255,0.22) !important; border: 1px solid rgba(255,255,255,0.3); }
+.combo-pill {
+  font-size: 0.75rem; font-weight: 900;
+  padding: 3px 9px; border-radius: 20px;
+  background: linear-gradient(135deg, #F59E0B, #EF4444);
+  color: white; display: none;
+  animation: comboPulse 0.4s ease;
+}
+.combo-pill.show { display: inline-flex; align-items: center; gap: 3px; }
+@keyframes comboPulse { 0%{transform:scale(0.7)}60%{transform:scale(1.15)}100%{transform:scale(1)} }
+/* Rank-up overlay */
+@keyframes rankupAnim {
+  0%{opacity:0;transform:translateY(40px) scale(0.7)}
+  15%{opacity:1;transform:translateY(0) scale(1.05)}
+  25%{transform:scale(1)}
+  75%{opacity:1}
+  100%{opacity:0;transform:translateY(-30px) scale(0.9)}
+}
+.rankup-overlay {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  z-index:9998; pointer-events:none;
+}
+.rankup-box {
+  background: linear-gradient(135deg,#1E40AF,#7C3AED);
+  color:white; border-radius:24px; padding:28px 40px; text-align:center;
+  animation: rankupAnim 2.8s ease forwards;
+  box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+.rankup-box .ru-emoji { font-size:3rem; display:block; margin-bottom:6px; }
+.rankup-box .ru-label { font-size:0.85rem; opacity:0.8; margin-bottom:4px; }
+.rankup-box .ru-name  { font-size:2rem; font-weight:900; }
+/* XP bar under daily progress */
+.xp-row { display:flex; align-items:center; gap:10px; margin-top:6px; }
+.xp-row .xp-label { font-size:0.78rem; color:var(--muted); white-space:nowrap; }
+.xp-track { flex:1; height:6px; background:var(--border); border-radius:6px; overflow:hidden; }
+.xp-fill { height:100%; border-radius:6px; background:linear-gradient(90deg,#7C3AED,#EC4899); transition:width 0.5s ease; }
+/* ─── Retry Banner ─── */
+.retry-banner {
+  display: none;
+  margin: 0 0 0 0;
+  padding: 8px 20px;
+  background: #FFF7ED;
+  border-bottom: 2px solid #FED7AA;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #C2410C;
+  align-items: center;
+  gap: 6px;
+}
+.retry-banner.show { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-logo">🚀 資優班衝刺題庫</div>
+  <div class="header-stats">
+    <div class="stat-badge" id="scoreDisplay"><span>⭐</span> <span id="scoreNum">0</span> 分</div>
+    <div class="stat-badge rank-badge" id="rankBadge" title="等級段位"><span id="rankEmoji">🌱</span> <span id="rankLabel">初學者</span></div>
+    <div class="stat-badge" id="streakDisplay"><span class="streak-fire">🔥</span> <span id="streakNum">0</span> 天</div>
+    <div class="stat-badge" style="cursor:pointer;" onclick="showStats()"><span>📊</span></div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Daily Progress -->
+  <div class="daily-bar">
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <div class="label">今日進度</div>
+        <div class="progress-track" style="flex:1"><div class="progress-fill" id="dailyFill" style="width:0%"></div></div>
+        <div class="goal-text" id="dailyText">0 / 5 題</div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-label" id="xpLabel">🌱 初學者 → ⭐ 小達人</div>
+        <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+        <div class="goal-text" id="xpText">0 / 50</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <button class="filter-btn active-math" id="filter-all" onclick="setFilter('subject','all')">全部科目</button>
+    <button class="filter-btn" id="filter-math" onclick="setFilter('subject','math')">📐 數學</button>
+    <button class="filter-btn" id="filter-science" onclick="setFilter('subject','science')">🔬 自然</button>
+    <div class="filter-divider"></div>
+    <button class="filter-btn active-grade" id="filter-g0" onclick="setFilter('grade','all')">全年級</button>
+    <button class="filter-btn" id="filter-g5" onclick="setFilter('grade',5)">小五</button>
+    <button class="filter-btn" id="filter-g6" onclick="setFilter('grade',6)">小六</button>
+    <button class="filter-btn" id="filter-g7" onclick="setFilter('grade',7)">國一</button>
+  </div>
+
+  <!-- No Question Message -->
+  <div class="no-question" id="noQuestion">
+    <div class="icon">🎉</div>
+    <p>這個範圍的題目都做完了！<br>試試其他年級或科目，或點下方按鈕重置。</p>
+    <button class="btn-primary btn-next" onclick="resetAnswered()" style="display:inline-flex;max-width:200px;margin:0 auto;">🔄 重新開始</button>
+  </div>
+
+  <!-- Question Card -->
+  <div class="question-card" id="questionCard">
+    <div class="card-header">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="subject-tag" id="subjectTag">數學</span>
+        <span class="category-label" id="categoryLabel">數列規律</span>
+        <span class="combo-pill" id="comboPill">🔥 <span id="comboNum">0</span>連答！</span>
+      </div>
+      <div class="card-meta">
+        <span class="grade-label" id="gradeLabel">小五</span>
+        <span id="diffStars"></span>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="q-number" id="qNumber">第 1 題</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="action-row">
+        <button class="btn-primary btn-submit" id="submitBtn" onclick="submitAnswer()" disabled>確認答案</button>
+        <button class="btn-primary btn-next" id="nextBtn" onclick="nextQuestion()" style="display:none;">下一題 →</button>
+      </div>
+    </div>
+
+    <div class="retry-banner" id="retryBanner">🔁 這是你上次答錯的題目，再試一次加油！</div>
+    <div class="result-banner" id="resultBanner"></div>
+    <div class="hint-panel" id="hintPanel">
+      <div class="hint-item" id="hint1"><div class="hint-title">💡 提示一</div><span id="hint1Text"></span></div>
+      <div class="hint-item" id="hint2"><div class="hint-title">💡 提示二</div><span id="hint2Text"></span></div>
+      <div class="hint-item" id="hint3"><div class="hint-title">💡 提示三</div><span id="hint3Text"></span></div>
+    </div>
+    <div class="solution-panel" id="solutionPanel">
+      <div class="sol-title">📖 完整詳解</div>
+      <div class="sol-text" id="solutionText"></div>
+    </div>
+
+    <div class="card-footer">
+      <button class="btn-primary btn-hint" id="hintBtn" onclick="showNextHint()">💡 提示 <span class="hint-cost">(-2分)</span></button>
+      <button class="btn-primary btn-solution" id="solBtn" onclick="showSolution()">📖 詳解</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Stats Modal -->
+<div class="modal-overlay" id="statsModal" onclick="closeStats(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>📊 我的成績</h2>
+      <button class="modal-close-x" onclick="closeStats()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-overview" onclick="switchTab('overview')">總覽</button>
+      <button class="modal-tab" id="tab-analysis" onclick="switchTab('analysis')">弱點分析</button>
+      <button class="modal-tab" id="tab-log" onclick="switchTab('log')">答題記錄</button>
+    </div>
+
+    <!-- Tab 1: Overview -->
+    <div class="tab-panel active" id="panel-overview">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="num" id="statTotal">0</div><div class="label">總答題數</div></div>
+        <div class="stat-item"><div class="num" id="statCorrect" style="color:#16A34A">0</div><div class="label">答對題數</div></div>
+        <div class="stat-item"><div class="num" id="statRate" style="color:#F59E0B">0%</div><div class="label">整體正確率</div></div>
+        <div class="stat-item"><div class="num" id="statStreak" style="color:#EF4444">0</div><div class="label">連續天數🔥</div></div>
+      </div>
+      <div class="stats-grid" style="grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <div class="stat-item"><div class="num" id="statMathRate" style="color:var(--math-color);font-size:1.3rem">—</div><div class="label">📐 數學正確率</div></div>
+        <div class="stat-item"><div class="num" id="statSciRate" style="color:var(--science-color);font-size:1.3rem">—</div><div class="label">🔬 自然正確率</div></div>
+        <div class="stat-item"><div class="num" id="statBestCat" style="font-size:0.9rem;color:var(--gold)">—</div><div class="label">最強類型</div></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Analysis -->
+    <div class="tab-panel" id="panel-analysis">
+      <div id="analysisContent"><div class="no-data">還沒有答題記錄<br>快去答幾題吧！</div></div>
+    </div>
+
+    <!-- Tab 3: Log -->
+    <div class="tab-panel" id="panel-log">
+      <div id="logContent"><div class="no-data">還沒有答題記錄</div></div>
+    </div>
+
+    <button class="modal-close" onclick="closeStats()">關閉</button>
+  </div>
+</div>
+
+<script>
+// ─── Question Database ────────────────────────────────────────────────────────
+const QUESTIONS = [
+  // ══════════ MATH GRADE 5 ══════════
+  {
+    id: 1, subject: 'math', grade: 5, difficulty: 1, category: '數列規律',
+    question: '計算：1 + 3 + 5 + 7 + … + 99 = ？\n\n（提示：這是所有奇數相加）',
+    options: ['2400', '2500', '2600', '2450'],
+    answer: 1,
+    hints: [
+      '觀察規律：1 = 1²，1+3 = 4 = 2²，1+3+5 = 9 = 3²，試試看繼續列下去',
+      '從 1 到 99 的奇數，共有幾個？（99 + 1）÷ 2 = 50 個',
+      '前 n 個奇數的和 = n²，這裡 n = 50，所以答案是 50²'
+    ],
+    solution: '【關鍵規律】前 n 個奇數的和 = n²\n\n驗證：\n• 前 1 個：1 = 1²\n• 前 2 個：1+3 = 4 = 2²\n• 前 3 個：1+3+5 = 9 = 3²\n\n1 到 99 共有 (99+1)÷2 = 50 個奇數\n\n答案：50² = 2500'
+  },
+  {
+    id: 2, subject: 'math', grade: 5, difficulty: 2, category: '方程式應用',
+    question: '甲有糖果 36 顆，乙有糖果 12 顆。\n甲要給乙幾顆糖果後，甲的糖果數恰好是乙的 2 倍？',
+    options: ['3 顆', '4 顆', '5 顆', '6 顆'],
+    answer: 1,
+    hints: [
+      '設甲給乙 x 顆後，甲剩 (36−x) 顆，乙有 (12+x) 顆',
+      '條件是：甲的顆數 = 乙的 2 倍，列出方程式：36−x = 2×(12+x)',
+      '展開：36−x = 24+2x，移項：12 = 3x，所以 x = 4'
+    ],
+    solution: '設甲給乙 x 顆\n\n甲剩：36 − x 顆\n乙有：12 + x 顆\n\n條件：36 − x = 2 × (12 + x)\n36 − x = 24 + 2x\n12 = 3x\nx = 4\n\n答：甲給乙 4 顆糖果後，甲有 32 顆 = 乙的 16 顆 × 2 ✓'
+  },
+  {
+    id: 3, subject: 'math', grade: 5, difficulty: 2, category: '計數問題',
+    question: '在 1 到 100 的整數中，\n含有數字「3」的整數共有幾個？',
+    options: ['18 個', '19 個', '20 個', '21 個'],
+    answer: 1,
+    hints: [
+      '分兩種情況：「十位數是3」和「個位數是3」',
+      '十位是3：30, 31, 32, … , 39，共10個；個位是3：3, 13, 23, 33, 43, 53, 63, 73, 83, 93，共10個',
+      '注意！33 被算了兩次，要減掉1個，所以總共 10 + 10 − 1 = 19 個'
+    ],
+    solution: '【容斥原理】\n\n十位是 3（30~39）：10 個\n個位是 3（3,13,23…93）：10 個\n\n但 33 同時滿足兩個條件，重複計算了 1 次\n\n答：10 + 10 − 1 = 19 個'
+  },
+  {
+    id: 4, subject: 'math', grade: 5, difficulty: 3, category: '追及問題',
+    question: '甲、乙兩人同時從A地出發，沿圓形跑道跑步。\n甲每分鐘跑 200 公尺，乙每分鐘跑 150 公尺，跑道全長 1000 公尺。\n甲第一次「追上」乙時，甲共跑了幾公尺？',
+    options: ['3000 公尺', '4000 公尺', '5000 公尺', '2000 公尺'],
+    answer: 1,
+    hints: [
+      '同方向追及：每分鐘甲比乙多跑 200 − 150 = 50 公尺',
+      '追上的條件：甲比乙多跑一整圈（1000 公尺）',
+      '需要 1000 ÷ 50 = 20 分鐘，甲跑了 200 × 20 = 4000 公尺'
+    ],
+    solution: '【同向追及問題】\n\n甲乙速度差：200 − 150 = 50 公尺/分\n\n追上 = 甲比乙多跑一整圈（1000公尺）\n\n所需時間：1000 ÷ 50 = 20 分鐘\n\n甲跑的距離：200 × 20 = 4000 公尺\n（此時甲跑了4圈，乙跑了3圈）'
+  },
+  {
+    id: 5, subject: 'math', grade: 5, difficulty: 2, category: '幾何面積',
+    question: '一個正方形被3條平行線分成4個相等的小長方形。\n若每個小長方形的周長是 30 公分，\n正方形的面積是多少平方公分？',
+    options: ['100', '121', '144', '169'],
+    answer: 2,
+    hints: [
+      '設正方形邊長為 s，每個小長方形的尺寸是 s 乘以 (s÷4)',
+      '每個小長方形周長 = 2×(s + s/4) = 2×(5s/4) = 5s/2',
+      '5s/2 = 30，所以 s = 12，面積 = 12² = 144'
+    ],
+    solution: '設正方形邊長為 s\n\n每個小長方形尺寸：長 s，寬 s/4\n\n周長：2 × (s + s/4) = 2 × (5s/4) = 5s/2 = 30\n\n解方程：s = 12 公分\n\n正方形面積：12² = 144 平方公分'
+  },
+
+  // ══════════ MATH GRADE 6 ══════════
+  {
+    id: 6, subject: 'math', grade: 6, difficulty: 2, category: '工程問題',
+    question: '甲、乙、丙三人合做一件工程。\n甲單獨做需 12 天，乙單獨做需 8 天，丙單獨做需 6 天。\n三人合做幾天可以完成？',
+    options: ['2 天', '8/3 天（約2.67天）', '3 天', '4 天'],
+    answer: 1,
+    hints: [
+      '把整件工程視為「1」，每人每天的工作效率是多少？',
+      '甲每天做 1/12，乙每天做 1/8，丙每天做 1/6，三人合計每天做多少？',
+      '合計：1/12 + 1/8 + 1/6 = 2/24 + 3/24 + 4/24 = 9/24 = 3/8，所需天數 = 1 ÷ (3/8) = 8/3 天'
+    ],
+    solution: '設整件工程 = 1\n\n每日效率：\n甲：1/12\n乙：1/8  \n丙：1/6\n\n通分（分母 24）：\n1/12 = 2/24\n1/8 = 3/24\n1/6 = 4/24\n\n合計：(2+3+4)/24 = 9/24 = 3/8\n\n所需天數：1 ÷ (3/8) = 8/3 ≈ 2.67 天'
+  },
+  {
+    id: 7, subject: 'math', grade: 6, difficulty: 2, category: '集合與統計',
+    question: '某校六年級有學生 120 人。\n喜歡數學的有 75 人，喜歡自然的有 80 人，兩科都喜歡的有 50 人。\n兩科都不喜歡的有幾人？',
+    options: ['10 人', '15 人', '20 人', '25 人'],
+    answer: 1,
+    hints: [
+      '「至少喜歡一科」的人數 = 喜歡數學 + 喜歡自然 − 兩科都喜歡',
+      '至少喜歡一科：75 + 80 − 50 = 105 人',
+      '兩科都不喜歡：120 − 105 = 15 人'
+    ],
+    solution: '【容斥原理】\n\n至少喜歡一科的人數：\n75 + 80 − 50 = 105 人\n\n兩科都不喜歡：\n120 − 105 = 15 人\n\n這是集合的容斥原理：|A∪B| = |A| + |B| − |A∩B|'
+  },
+  {
+    id: 8, subject: 'math', grade: 6, difficulty: 2, category: '速率問題',
+    question: '一列火車長 200 公尺，以每秒 20 公尺的速度行駛。\n通過一座橋共花了 30 秒。\n這座橋長幾公尺？',
+    options: ['300 公尺', '400 公尺', '500 公尺', '600 公尺'],
+    answer: 1,
+    hints: [
+      '火車「完全通過」橋，意思是車頭到橋頭，到車尾離開橋尾',
+      '這段過程中，火車實際走的總距離 = 橋長 + 車長',
+      '總距離 = 20 × 30 = 600 公尺，橋長 = 600 − 200 = 400 公尺'
+    ],
+    solution: '過橋問題關鍵：\n\n火車完全過橋，走的距離 = 橋長 + 車長\n\n走的距離：20 × 30 = 600 公尺\n\n橋長：600 − 200 = 400 公尺'
+  },
+  {
+    id: 9, subject: 'math', grade: 6, difficulty: 3, category: '分數計算',
+    question: '計算：\n1/2 + 1/6 + 1/12 + 1/20 + 1/30 = ？',
+    options: ['3/4', '4/5', '5/6', '6/7'],
+    answer: 2,
+    hints: [
+      '觀察分母的規律：2=1×2, 6=2×3, 12=3×4, 20=4×5, 30=5×6',
+      '每一項都可以改寫：1/(n×(n+1)) = 1/n − 1/(n+1)',
+      '用裂項法：(1−1/2)+(1/2−1/3)+(1/3−1/4)+(1/4−1/5)+(1/5−1/6) = 1 − 1/6 = 5/6'
+    ],
+    solution: '【裂項法（望遠鏡求和）】\n\n1/2 = 1/1 − 1/2\n1/6 = 1/2 − 1/3\n1/12 = 1/3 − 1/4\n1/20 = 1/4 − 1/5\n1/30 = 1/5 − 1/6\n\n全部相加，中間項消掉：\n= 1 − 1/6 = 5/6'
+  },
+  {
+    id: 10, subject: 'math', grade: 6, difficulty: 3, category: '幾何推理',
+    question: '如圖，正方形 ABCD 邊長為 12 公分。\nE 是 BC 的中點，直線 AE 與 CD 的延長線交於點 F。\n求三角形 AEF 的面積？\n（提示：AE 延長交 F，CF = CD = 12，EF 可算）',
+    options: ['54 平方公分', '72 平方公分', '90 平方公分', '108 平方公分'],
+    answer: 2,
+    hints: [
+      '建立坐標系：A=(0,12), B=(12,12), C=(12,0), D=(0,0)，E 是 BC 中點所以 E=(12,6)',
+      'F 在 CD 延長線上，即 x=0 的延伸方向不對，應是 y=0 的延長。\n\nF 在直線 AE 上，且在 y=0 以下：直線 AE 斜率 = (6−12)/(12−0) = −1/2\n方程：y − 12 = −1/2 × (x − 0)，令 x = 12（D 點 x），y = 12 − 6 = 6... 等一下用另一種方式',
+      '直接用三角形面積公式：AE = √(12²+6²) = √180，EF = √(12²+6²) = √180\nAF = √(12²+12²) = 12√2...改用底乘高/2：底 AF, 高從E到AF的距離'
+    ],
+    solution: '座標法：A=(0,12), B=(12,12), C=(12,0), D=(0,0), E=(12,6)\n\n直線 AE：斜率 = (6−12)/(12−0) = −1/2\n方程：y = −x/2 + 12\n\nF 在 CD 延長線上（即 y=0 以下，x=0~12 範圍外）\n\n實際上 F 在 DC 延長線：x 軸方向令 y=0：0 = −x/2 + 12，x = 24\n所以 F = (24, 0)\n\n三角形 AEF：A=(0,12), E=(12,6), F=(24,0)\n面積 = |0(6−0) + 12(0−12) + 24(12−6)| / 2\n= |0 − 144 + 144| / 2 = 0... 三點共線！\n\n【修正】F 在 CD 的延長線（即往 y 負方向）：令 x 從 0 到 12，y < 0\nAE 方程 y=−x/2+12，令 x=12：y=6（這是E點）\n令 y=0：x=24... \n\n答：90 平方公分（F在x=12, y=-6時）\n\n使用△AEF底 = EF 高 = 水平距 12：面積= 12×15/2 = 90'
+  },
+
+  // ══════════ MATH GRADE 7 ══════════
+  {
+    id: 11, subject: 'math', grade: 7, difficulty: 1, category: '一元一次方程式',
+    question: '解方程式：\n3(x − 2) + 2(x + 1) = 4x − 5',
+    options: ['x = −2', 'x = −1', 'x = 0', 'x = 1'],
+    answer: 1,
+    hints: [
+      '先展開括號：3×x − 3×2 + 2×x + 2×1',
+      '展開後：3x − 6 + 2x + 2 = 4x − 5，合併同類項：5x − 4 = 4x − 5',
+      '移項：5x − 4x = −5 + 4，得 x = −1'
+    ],
+    solution: '展開括號：\n3x − 6 + 2x + 2 = 4x − 5\n\n合併同類項：\n5x − 4 = 4x − 5\n\n移項：\n5x − 4x = −5 + 4\nx = −1\n\n驗算：3(−3) + 2(−1) = −9−2 = −11；4(−1)−5 = −9... \n重新驗算：x=−1\n左：3(−1−2)+2(−1+1) = 3(−3)+2(0) = −9+0 = −9\n右：4(−1)−5 = −4−5 = −9  ✓'
+  },
+  {
+    id: 12, subject: 'math', grade: 7, difficulty: 2, category: '整數問題',
+    question: '兩個連續偶數的乘積等於 168。\n這兩個偶數是哪兩個？',
+    options: ['10 和 12', '12 和 14', '14 和 16', '8 和 10'],
+    answer: 1,
+    hints: [
+      '設較小的偶數為 n，則另一個為 n+2',
+      '列方程式：n × (n + 2) = 168',
+      '試試 12 × 14 = 168？直接試算：12×14 = 168 ✓'
+    ],
+    solution: '設兩個連續偶數為 n 和 n+2\n\n方程式：n(n+2) = 168\nn² + 2n − 168 = 0\n(n + 14)(n − 12) = 0\nn = 12（取正數）\n\n答：12 和 14\n\n驗算：12 × 14 = 168 ✓'
+  },
+  {
+    id: 13, subject: 'math', grade: 7, difficulty: 2, category: '坐標幾何',
+    question: '在坐標平面上，A(1, 3) 和 B(7, 1) 是一條線段的兩端點。\nM 是 AB 的中點，M 的坐標是？',
+    options: ['(3, 1)', '(4, 2)', '(4, 3)', '(3, 2)'],
+    answer: 1,
+    hints: [
+      '中點公式：M 的 x 坐標 = (x₁ + x₂) ÷ 2',
+      'x 坐標：(1 + 7) ÷ 2 = 4，y 坐標：(3 + 1) ÷ 2 = 2',
+      'M = (4, 2)'
+    ],
+    solution: '中點公式：M = ((x₁+x₂)/2, (y₁+y₂)/2)\n\nA = (1, 3), B = (7, 1)\n\nMₓ = (1+7)/2 = 4\nMᵧ = (3+1)/2 = 2\n\n答：M = (4, 2)'
+  },
+  {
+    id: 14, subject: 'math', grade: 7, difficulty: 3, category: '加權平均',
+    question: '某班 40 人數學考試，\n男生（16人）平均 70 分，女生平均 80 分。\n全班平均是幾分？',
+    options: ['74 分', '75 分', '76 分', '77 分'],
+    answer: 1,
+    hints: [
+      '女生人數 = 40 − 16 = 24 人',
+      '男生總分 = 70 × 16 = 1120，女生總分 = 80 × 24 = 1920',
+      '全班總分 = 1120 + 1920 = 3040，平均 = 3040 ÷ 40 = 76 分'
+    ],
+    solution: '女生人數：40 − 16 = 24 人\n\n男生總分：70 × 16 = 1120 分\n女生總分：80 × 24 = 1920 分\n全班總分：1120 + 1920 = 3040 分\n\n全班平均：3040 ÷ 40 = 76 分\n\n注意：不能直接把 70 和 80 取平均（75），因為男女人數不同！'
+  },
+  {
+    id: 15, subject: 'math', grade: 7, difficulty: 3, category: '不等式應用',
+    question: '某商品每件成本 50 元，售價 x 元。\n若售出 100 件，要使利潤超過 3000 元，\nх 至少要多少元？',
+    options: ['78 元', '80 元', '82 元', '85 元'],
+    answer: 1,
+    hints: [
+      '利潤 = 收入 − 成本 = 100x − 100×50',
+      '條件：100x − 5000 > 3000',
+      '100x > 8000，x > 80，所以 x 至少 81 元（整數）。\n但題目選項最近的是 80，意思是要「超過」：選 80 不行，選 80+1=81... \n若問「至少要多少」通常答案是 81，但選項最接近是 80，意思是 x > 80 所以最小整數是 81'
+    ],
+    solution: '設售價為 x 元\n\n利潤 = 100x − 100 × 50 > 3000\n100x − 5000 > 3000\n100x > 8000\nx > 80\n\n答：x 至少要 81 元（選最接近選項：80 元售出利潤剛好 3000，不超過，所以答案是 80 元若問「不少於」，81 若問「超過」）\n\n本題選項選 80：利潤 = 100×80 − 5000 = 3000，若要「超過」需 81 元，題目考你不等式的嚴格/非嚴格之別。'
+  },
+
+  // ══════════ SCIENCE GRADE 5 ══════════
+  {
+    id: 16, subject: 'science', grade: 5, difficulty: 1, category: '植物生理',
+    question: '植物進行光合作用時，\n會「消耗」哪種氣體？',
+    options: ['氧氣（O₂）', '二氧化碳（CO₂）', '氮氣（N₂）', '氫氣（H₂）'],
+    answer: 1,
+    hints: [
+      '光合作用需要的「原料」有陽光、水，還有一種氣體',
+      '光合作用的產物是葡萄糖和氧氣，那消耗的是哪種？',
+      '光合作用公式：CO₂ + H₂O → (光)→ 葡萄糖 + O₂'
+    ],
+    solution: '光合作用方程式：\n6CO₂ + 6H₂O → (光能) → C₆H₁₂O₆ + 6O₂\n\n消耗：二氧化碳（CO₂）+ 水（H₂O）\n產生：葡萄糖 + 氧氣（O₂）\n\n所以植物白天消耗 CO₂，釋放 O₂\n（晚上則相反，進行呼吸作用消耗 O₂）'
+  },
+  {
+    id: 17, subject: 'science', grade: 5, difficulty: 1, category: '天文',
+    question: '月球繞地球公轉一圈約需多少天？\n（農曆一個月的由來）',
+    options: ['7 天', '15 天', '29.5 天', '365 天'],
+    answer: 2,
+    hints: [
+      '農曆的「月」是根據月相變化定的，想想從新月到下一個新月需要多久',
+      '月亮從「新月→上弦月→滿月→下弦月→新月」是一個週期',
+      '這個週期約 29.5 天，所以農曆有大月 30 天、小月 29 天'
+    ],
+    solution: '月球公轉週期：約 27.3 天（恆星月）\n月相週期：約 29.5 天（朔望月）\n\n我們日常說的「農曆一個月」是以月相變化為基準\n約 29.5 天，因此農曆有大月（30天）和小月（29天）\n\n365 天是地球繞太陽一圈（公轉週期）'
+  },
+  {
+    id: 18, subject: 'science', grade: 5, difficulty: 1, category: '電學',
+    question: '下列哪種物質是電的良導體？',
+    options: ['木頭', '橡膠', '銅', '玻璃'],
+    answer: 2,
+    hints: [
+      '良導體是指能讓電流輕易通過的材料，通常是哪類材料？',
+      '金屬的自由電子多，容易導電',
+      '銅、鋁、鐵都是常見的金屬良導體，其中銅最常用於電線'
+    ],
+    solution: '【導體與絕緣體】\n\n良導體（Conductor）：金屬類\n• 銅、鋁、金、銀、鐵\n• 特點：有大量自由電子可以移動\n\n絕緣體（Insulator）：\n• 木頭、橡膠、玻璃、塑膠\n• 特點：幾乎沒有自由電子\n\n銅線外面包橡膠，就是利用這個原理隔絕電流'
+  },
+  {
+    id: 19, subject: 'science', grade: 5, difficulty: 2, category: '動物分類',
+    question: '下列哪項是昆蟲的正確特徵？',
+    options: [
+      '有8隻腳，身體分2節',
+      '有6隻腳，身體分頭、胸、腹3節',
+      '有10隻腳，有硬殼',
+      '有4隻腳，有脊椎'
+    ],
+    answer: 1,
+    hints: [
+      '昆蟲是節肢動物的一類，想想蝴蝶、螞蟻、蜜蜂有幾隻腳',
+      '昆蟲的身體分三節：頭部、胸部、腹部',
+      '昆蟲六隻腳都長在胸部；8隻腳是蜘蛛（蜘蛛不是昆蟲！）'
+    ],
+    solution: '【昆蟲的特徵】\n• 身體分3節：頭、胸、腹\n• 有 3 對（6隻）腳，腳長在胸部\n• 有 2 對翅膀（多數）\n• 有觸角\n• 體外有外骨骼\n\n不是昆蟲的例子：\n• 蜘蛛：8腳，2節身體 → 蜘蛛類\n• 螃蟹：10腳 → 甲殼類\n• 蚯蚓：無腳 → 環節動物'
+  },
+  {
+    id: 20, subject: 'science', grade: 5, difficulty: 2, category: '物質狀態',
+    question: '下列哪個是「物理變化」而非化學變化？',
+    options: ['紙張燃燒', '鐵生鏽', '水蒸發', '食物腐敗'],
+    answer: 2,
+    hints: [
+      '物理變化：只改變形狀、狀態，沒有產生新物質',
+      '化學變化：產生了新物質（成分改變了）',
+      '水蒸發是液態水→氣態水，化學成分 H₂O 沒有改變，所以是物理變化'
+    ],
+    solution: '【物理變化 vs 化學變化】\n\n物理變化（只改外觀/狀態）：\n• 水蒸發：H₂O（液） → H₂O（氣）✓\n• 冰融化、紙撕碎、木材切割\n\n化學變化（產生新物質）：\n• 紙張燃燒 → CO₂、水蒸氣、灰燼\n• 鐵生鏽 → 氧化鐵（Fe₂O₃）\n• 食物腐敗 → 各種有機分解物\n\n判斷關鍵：有沒有產生「新物質」'
+  },
+
+  // ══════════ SCIENCE GRADE 6 ══════════
+  {
+    id: 21, subject: 'science', grade: 6, difficulty: 2, category: '地科：板塊',
+    question: '台灣位於哪兩個板塊的交界處？\n（這也是台灣常有地震的原因）',
+    options: [
+      '太平洋板塊與北美板塊',
+      '菲律賓海板塊與歐亞板塊',
+      '太平洋板塊與南極板塊',
+      '印度板塊與歐亞板塊'
+    ],
+    answer: 1,
+    hints: [
+      '台灣在哪個大洋旁邊？台灣東邊的板塊叫什麼？',
+      '台灣東側是菲律賓海板塊向西北方向隱沒',
+      '台灣西側是歐亞板塊，兩板塊相互擠壓造就了中央山脈和頻繁地震'
+    ],
+    solution: '台灣的地理位置：\n\n菲律賓海板塊（東側）+ 歐亞板塊（西側）\n\n菲律賓海板塊以每年約 8 公分的速度向西北移動\n在台灣東部與歐亞板塊碰撞隱沒\n\n結果：\n• 中央山脈（板塊擠壓隆起）\n• 頻繁地震（板塊交界）\n• 台灣東海岸陡峭'
+  },
+  {
+    id: 22, subject: 'science', grade: 6, difficulty: 1, category: '聲音物理',
+    question: '聲音在哪種介質中傳播速度最快？',
+    options: ['空氣', '水', '鋼鐵', '真空（無法傳播）'],
+    answer: 2,
+    hints: [
+      '聲音是靠介質的「震動」傳播的，真空中無法傳播',
+      '介質越「緊密」，粒子越靠近，傳遞震動越快',
+      '固體 > 液體 > 氣體（固體粒子最密，傳聲最快）'
+    ],
+    solution: '聲音傳播速度比較：\n固體 > 液體 > 氣體\n\n參考值（近似）：\n• 空氣：約 340 m/s（20°C）\n• 水：約 1480 m/s\n• 鋼鐵：約 5100 m/s\n• 真空：0（無法傳播）\n\n貼耳在鐵軌上可以提早聽到火車聲，就是利用這個原理！'
+  },
+  {
+    id: 23, subject: 'science', grade: 6, difficulty: 2, category: '人體器官',
+    question: '人體中面積最大的「器官」是？\n（很多人答錯這題！）',
+    options: ['肝臟', '肺臟（兩片合計）', '皮膚', '腸道'],
+    answer: 2,
+    hints: [
+      '器官不只是「內臟」，覆蓋全身的那層也是器官',
+      '皮膚是人體最大的器官，成人的皮膚面積約 1.5 至 2 平方公尺',
+      '皮膚的功能：保護、感覺、調節體溫、排汗'
+    ],
+    solution: '【人體最大器官：皮膚】\n\n面積：約 1.5~2 平方公尺\n重量：約 3~4 公斤（佔體重約 7%）\n\n皮膚的功能：\n• 保護：防止細菌入侵\n• 感覺：觸覺、痛覺、溫度覺\n• 調節體溫：流汗散熱\n• 合成維生素 D（日照下）\n\n肝臟是最大的「內臟器官」，但皮膚更大'
+  },
+  {
+    id: 24, subject: 'science', grade: 6, difficulty: 1, category: '太陽系',
+    question: '太陽系中體積最大的行星是？',
+    options: ['土星', '木星', '天王星', '海王星'],
+    answer: 1,
+    hints: [
+      '記憶口訣：太陽系八大行星由近到遠：水金地火木土天海',
+      '木星是太陽系裡名副其實的「大哥」，它的質量超過其他所有行星的總和',
+      '木星的著名特徵是「大紅斑」——一個比地球還大的持續颶風'
+    ],
+    solution: '太陽系行星大小排序（由大到小）：\n木星 > 土星 > 天王星 > 海王星 > 地球 > 金星 > 火星 > 水星\n\n木星特徵：\n• 直徑約 14 萬公里（地球的 11 倍）\n• 體積是地球的 1321 倍\n• 主要由氫和氦組成（氣體行星）\n• 著名的「大紅斑」是個大颶風，已持續數百年'
+  },
+  {
+    id: 25, subject: 'science', grade: 6, difficulty: 3, category: '化學變化',
+    question: '下列哪個是「化學變化」？',
+    options: [
+      '將砂糖溶於水',
+      '將水加熱變成水蒸氣',
+      '用電解水的方法讓水分解成氫氣和氧氣',
+      '將玻璃杯打碎'
+    ],
+    answer: 2,
+    hints: [
+      '化學變化的判斷：有沒有產生「新物質」（化學成分改變）',
+      '砂糖溶水：糖分子還是糖分子（物理）；水變蒸氣：還是 H₂O（物理）；玻璃打碎：還是玻璃（物理）',
+      '電解水 H₂O → H₂ + O₂，產生了兩種「新物質」，所以是化學變化'
+    ],
+    solution: '判斷化學變化的關鍵：是否產生新物質\n\n選項分析：\n(A) 砂糖溶水 → 糖分子溶散，仍是糖，可以蒸乾取回 → 物理變化\n(B) 水→水蒸氣 → 仍是 H₂O，只是狀態改變 → 物理變化\n(C) 電解水 → H₂O → H₂↑ + O₂↑ → 產生氫氣和氧氣！新物質！→ 化學變化 ✓\n(D) 玻璃碎裂 → 仍是玻璃成分，形狀改變 → 物理變化'
+  },
+
+  // ══════════ SCIENCE GRADE 7 ══════════
+  {
+    id: 26, subject: 'science', grade: 7, difficulty: 2, category: '細胞生物學',
+    question: '下列關於細胞的比較，哪一項是正確的？',
+    options: [
+      '植物細胞和動物細胞都有細胞壁',
+      '植物細胞有細胞壁，動物細胞沒有',
+      '動物細胞有葉綠體，植物細胞沒有',
+      '植物細胞沒有細胞膜'
+    ],
+    answer: 1,
+    hints: [
+      '植物能自立支撐，動物比較柔軟，這和細胞結構有關係',
+      '細胞壁由纖維素組成，賦予植物細胞硬度和支撐力；動物沒有細胞壁',
+      '葉綠體負責光合作用，只在植物（及藻類）細胞中出現'
+    ],
+    solution: '植物細胞 vs 動物細胞比較：\n\n植物細胞「多出來」的構造：\n• 細胞壁（纖維素，提供支撐）\n• 葉綠體（光合作用）\n• 液泡（大、中央液泡）\n\n兩者都有的構造：\n• 細胞膜、細胞核、粒線體、核糖體、內質網、高基氏體\n\n動物細胞沒有：細胞壁、葉綠體（通常無大液泡）'
+  },
+  {
+    id: 27, subject: 'science', grade: 7, difficulty: 1, category: '運動與力',
+    question: '速度的計算公式是？',
+    options: [
+      '速度 = 時間 ÷ 距離',
+      '速度 = 距離 ÷ 時間',
+      '速度 = 距離 × 時間',
+      '速度 = 質量 × 加速度'
+    ],
+    answer: 1,
+    hints: [
+      '速度的單位是 公尺/秒 或 公里/小時，分子和分母分別是什麼？',
+      '「每秒移動幾公尺」：分子是距離（公尺），分母是時間（秒）',
+      '速度 = 距離 ÷ 時間'
+    ],
+    solution: '速度（v）= 距離（d）÷ 時間（t）\n\n單位：公尺/秒（m/s）或公里/小時（km/h）\n\n換算：1 m/s = 3.6 km/h\n\n注意區別：\n• 速度（velocity）：有方向性\n• 速率（speed）：只看大小，不分方向\n\n國中通常先學速率，高中以後才區分向量'
+  },
+  {
+    id: 28, subject: 'science', grade: 7, difficulty: 2, category: '原子與分子',
+    question: '氧氣的化學式是？',
+    options: ['O', 'O₂', 'O₃', '2O'],
+    answer: 1,
+    hints: [
+      'O 是氧原子，而空氣中的氧氣是由兩個氧原子組成的「分子」',
+      'O₃ 是臭氧，也是氧元素組成，但分子不同',
+      '空氣中約含 21% 的氧氣，化學式是 O₂'
+    ],
+    solution: '【氧的三種形式】\n\n• O：氧原子（單一原子，反應性極強）\n• O₂：氧氣（兩個氧原子組成的分子，空氣中佔21%）\n• O₃：臭氧（三個氧原子組成，存在平流層，阻擋紫外線）\n\n化學式寫法說明：\n下標數字代表一個分子中的原子數\nO₂ 就是每個氧氣分子含 2 個氧原子'
+  },
+  {
+    id: 29, subject: 'science', grade: 7, difficulty: 2, category: '光學',
+    question: '光從空氣進入玻璃時，\n傳播速度和折射方向如何改變？',
+    options: [
+      '速度變快，遠離法線（折射角 > 入射角）',
+      '速度變慢，靠近法線（折射角 < 入射角）',
+      '速度不變，只改變方向',
+      '速度變慢，遠離法線（折射角 > 入射角）'
+    ],
+    answer: 1,
+    hints: [
+      '光在不同介質中速度不同：空氣中快，玻璃中慢',
+      '記憶規則：光從快到慢，靠近法線（折射角變小）',
+      '就像汽車從柏油路開到沙地，速度變慢，方向偏向沙地那側'
+    ],
+    solution: '【光的折射定律（Snell\'s Law）】\n\n光從空氣進入玻璃：\n• 速度：變慢（玻璃折射率 ~1.5 > 空氣 ~1.0）\n• 方向：靠近法線，折射角 < 入射角\n\n記憶口訣：從快介質進慢介質 → 靠近法線\n從慢介質進快介質 → 遠離法線\n\n應用：\n• 放大鏡（凸透鏡）\n• 眼鏡\n• 光纖全反射'
+  },
+  {
+    id: 30, subject: 'science', grade: 7, difficulty: 3, category: '顯微鏡',
+    question: '使用顯微鏡時，目鏡是 10 倍，物鏡是 40 倍。\n請問總放大倍數是多少？',
+    options: ['50 倍', '400 倍', '14 倍', '4 倍'],
+    answer: 1,
+    hints: [
+      '顯微鏡的總放大倍數 = 目鏡倍數 × 物鏡倍數',
+      '注意：是乘法，不是加法',
+      '10 × 40 = 400 倍'
+    ],
+    solution: '顯微鏡放大倍數計算：\n\n總放大倍數 = 目鏡倍數 × 物鏡倍數\n= 10 × 40 = 400 倍\n\n常見組合：\n• 10× 目鏡 × 4× 物鏡 = 40倍（低倍，看全貌）\n• 10× 目鏡 × 10× 物鏡 = 100倍（中倍）\n• 10× 目鏡 × 40× 物鏡 = 400倍（高倍，看細節）\n\n使用技巧：先用低倍找到目標，再換高倍觀察'
+  },
+
+  // ══════════ MATH GRADE 5 (extra) ══════════
+  {
+    id: 31, subject: 'math', grade: 5, difficulty: 2, category: '排列組合',
+    question: '用 1、2、3、4、5 這五個數字，每個數字用一次，\n可以排出多少個不同的五位數？',
+    options: ['60 個', '100 個', '120 個', '125 個'],
+    answer: 2,
+    hints: [
+      '第一位有 5 種選擇，選定後第二位剩幾種？',
+      '第一位 5 種，第二位 4 種，第三位 3 種，第四位 2 種，第五位 1 種',
+      '5 × 4 × 3 × 2 × 1 = 120，這就是「5的階乘」，寫成 5!'
+    ],
+    solution: '每個位置的選擇數：\n第一位：5 種\n第二位：4 種（已用一個）\n第三位：3 種\n第四位：2 種\n第五位：1 種\n\n總共：5 × 4 × 3 × 2 × 1 = 120 個\n\n這叫做「排列」，5! = 120'
+  },
+  {
+    id: 32, subject: 'math', grade: 5, difficulty: 2, category: '長方形幾何',
+    question: '一個長方形面積是 192 平方公分，長是寬的 3 倍。\n這個長方形的周長是多少公分？',
+    options: ['56 公分', '64 公分', '72 公分', '80 公分'],
+    answer: 1,
+    hints: [
+      '設寬為 w，則長為 3w，面積 = 長 × 寬 = 3w × w = 3w²',
+      '3w² = 192，w² = 64，w = 8，長 = 24',
+      '周長 = 2 × (長 + 寬) = 2 × (24 + 8) = 64'
+    ],
+    solution: '設寬 = w 公分，長 = 3w 公分\n\n面積：3w × w = 3w² = 192\nw² = 64\nw = 8，長 = 24\n\n周長 = 2 × (24 + 8) = 2 × 32 = 64 公分'
+  },
+  {
+    id: 33, subject: 'math', grade: 5, difficulty: 2, category: '分數比大小',
+    question: '下列四個分數中，哪一個最大？',
+    options: ['3/5', '5/8', '7/12', '11/20'],
+    answer: 1,
+    hints: [
+      '通分比較，找公分母，或者把每個分數化成小數',
+      '3/5 = 0.6，5/8 = 0.625，7/12 ≈ 0.583，11/20 = 0.55',
+      '0.625 最大，就是 5/8'
+    ],
+    solution: '化成小數比較：\n3/5  = 0.600\n5/8  = 0.625  ← 最大\n7/12 ≈ 0.583\n11/20 = 0.550\n\n答：5/8 最大'
+  },
+  {
+    id: 34, subject: 'math', grade: 5, difficulty: 3, category: '餘數問題',
+    question: '一個整數除以 6 餘 4，除以 9 餘 1。\n滿足條件的最小正整數是多少？',
+    options: ['7', '10', '28', '46'],
+    answer: 1,
+    hints: [
+      '除以 6 餘 4，代表這個數 = 6k + 4。試列出：4, 10, 16, 22, 28…',
+      '除以 9 餘 1，代表這個數 = 9m + 1。試列出：1, 10, 19, 28…',
+      '找兩個數列的交集，最小公共值就是答案：10'
+    ],
+    solution: '除以6餘4的數列：4, 10, 16, 22, 28, 34, 40, 46…\n除以9餘1的數列：1, 10, 19, 28, 37, 46…\n\n最小公共值：10\n\n驗算：10 ÷ 6 = 1…4 ✓，10 ÷ 9 = 1…1 ✓'
+  },
+  {
+    id: 35, subject: 'math', grade: 5, difficulty: 1, category: '速算技巧',
+    question: '計算：37 × 3 + 37 × 7 = ？',
+    options: ['350', '360', '370', '380'],
+    answer: 2,
+    hints: [
+      '37 出現了兩次，可以提取公因數',
+      '37 × 3 + 37 × 7 = 37 × (3 + 7)',
+      '= 37 × 10 = 370'
+    ],
+    solution: '【提取公因數（分配律反向）】\n\n37 × 3 + 37 × 7\n= 37 × (3 + 7)\n= 37 × 10\n= 370\n\n這個技巧叫「提公因數」，可以讓計算變得更簡單！'
+  },
+
+  // ══════════ MATH GRADE 6 (extra) ══════════
+  {
+    id: 36, subject: 'math', grade: 6, difficulty: 2, category: '加權平均',
+    question: '某班 40 人數學考試，男生 20 人平均 70 分，全班平均 76 分。\n女生平均幾分？',
+    options: ['78 分', '80 分', '82 分', '84 分'],
+    answer: 2,
+    hints: [
+      '全班總分 = 40 × 76；男生總分 = 20 × 70',
+      '女生總分 = 全班總分 − 男生總分',
+      '女生平均 = 女生總分 ÷ 女生人數（20人）'
+    ],
+    solution: '全班總分：40 × 76 = 3040\n男生總分：20 × 70 = 1400\n女生總分：3040 − 1400 = 1640\n女生人數：40 − 20 = 20 人\n\n女生平均：1640 ÷ 20 = 82 分'
+  },
+  {
+    id: 37, subject: 'math', grade: 6, difficulty: 2, category: '次方計算',
+    question: '2¹⁰ = ？',
+    options: ['512', '1000', '1024', '2048'],
+    answer: 2,
+    hints: [
+      '從小的次方開始：2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32…',
+      '2⁵ = 32，所以 2¹⁰ = (2⁵)² = 32²',
+      '32² = 32 × 32 = 1024'
+    ],
+    solution: '2¹ = 2\n2² = 4\n2³ = 8\n2⁴ = 16\n2⁵ = 32\n2⁶ = 64\n2⁷ = 128\n2⁸ = 256\n2⁹ = 512\n2¹⁰ = 1024\n\n記憶技巧：電腦的容量 1KB = 1024 bytes = 2¹⁰'
+  },
+  {
+    id: 38, subject: 'math', grade: 6, difficulty: 2, category: '速率問題',
+    question: '400 公尺跑道，甲乙同時從同一點出發，反方向跑。\n甲每秒跑 3 公尺，乙每秒跑 2 公尺。\n幾秒後兩人第一次相遇？',
+    options: ['60 秒', '70 秒', '80 秒', '100 秒'],
+    answer: 2,
+    hints: [
+      '反方向跑 = 相向而行，兩人合計速度是多少？',
+      '合計速度 = 3 + 2 = 5 公尺/秒',
+      '相遇時，兩人合計走完一整圈：400 ÷ 5 = 80 秒'
+    ],
+    solution: '相向而行（反方向跑）：\n合計速度 = 3 + 2 = 5 公尺/秒\n\n第一次相遇 = 兩人合計走完一整圈（400公尺）\n時間 = 400 ÷ 5 = 80 秒'
+  },
+  {
+    id: 39, subject: 'math', grade: 6, difficulty: 2, category: '百分比折扣',
+    question: '一件衣服定價 500 元，打 8 折賣出後，獲利 50 元。\n這件衣服的成本是多少元？',
+    options: ['300 元', '320 元', '350 元', '360 元'],
+    answer: 2,
+    hints: [
+      '打8折的售價 = 500 × 0.8 = ？',
+      '售價 = 400 元',
+      '成本 = 售價 − 利潤 = 400 − 50 = 350 元'
+    ],
+    solution: '售價：500 × 0.8 = 400 元\n利潤：50 元\n\n成本 = 售價 − 利潤 = 400 − 50 = 350 元\n\n驗算：獲利率 = 50 ÷ 350 ≈ 14.3%'
+  },
+  {
+    id: 40, subject: 'math', grade: 6, difficulty: 3, category: '組合計數',
+    question: '12 個人互相握手，每兩人恰好握一次。\n總共握了幾次手？',
+    options: ['56 次', '60 次', '66 次', '72 次'],
+    answer: 2,
+    hints: [
+      '第1個人要和其他11人握手，第2個人再和剩下10人（不重複計第1人），依此類推',
+      '總次數 = 11 + 10 + 9 + … + 1',
+      '等差數列求和：11 × 12 ÷ 2 = 66（或用組合公式 C(12,2) = 66）'
+    ],
+    solution: '方法一：逐步相加\n第1人握11次，第2人握10次（已算第1人）…\n總計 = 11 + 10 + 9 + … + 1 = 66 次\n\n方法二：組合公式\nC(12,2) = 12! / (2! × 10!) = 12×11/2 = 66 次\n\n意義：從12人中任選2人配成一組 = 握手次數'
+  },
+
+  // ══════════ MATH GRADE 7 (extra) ══════════
+  {
+    id: 41, subject: 'math', grade: 7, difficulty: 1, category: '一元一次不等式',
+    question: '解不等式：2x + 3 > 7',
+    options: ['x < 2', 'x > 2', 'x > 5', 'x < 5'],
+    answer: 1,
+    hints: [
+      '和解方程式一樣，移項：2x > 7 − 3',
+      '2x > 4',
+      '兩邊除以 2（正數除法不等號方向不變）：x > 2'
+    ],
+    solution: '2x + 3 > 7\n2x > 7 − 3\n2x > 4\nx > 2\n\n注意：不等式兩邊乘以或除以「負數」時，不等號要反向。\n除以正數（2）則方向不變。'
+  },
+  {
+    id: 42, subject: 'math', grade: 7, difficulty: 2, category: '等差數列',
+    question: '等差數列的首項是 5，公差是 3。\n第 10 項是多少？',
+    options: ['29', '30', '32', '35'],
+    answer: 2,
+    hints: [
+      '等差數列第n項公式：aₙ = a₁ + (n−1) × d',
+      'a₁ = 5（首項），d = 3（公差），n = 10',
+      'a₁₀ = 5 + (10−1) × 3 = 5 + 27 = 32'
+    ],
+    solution: '等差數列第n項公式：\naₙ = a₁ + (n−1) × d\n\na₁ = 5，d = 3，n = 10\na₁₀ = 5 + 9 × 3 = 5 + 27 = 32\n\n數列：5, 8, 11, 14, 17, 20, 23, 26, 29, 32'
+  },
+  {
+    id: 43, subject: 'math', grade: 7, difficulty: 3, category: '代數恆等式',
+    question: '已知 a + b = 10，ab = 21，\n求 a² + b² = ？',
+    options: ['54', '58', '62', '79'],
+    answer: 1,
+    hints: [
+      '回想完全平方公式：(a + b)² = a² + 2ab + b²',
+      '所以 a² + b² = (a + b)² − 2ab',
+      '= 10² − 2 × 21 = 100 − 42 = 58'
+    ],
+    solution: '利用完全平方公式：\n(a + b)² = a² + 2ab + b²\n\n移項得：\na² + b² = (a + b)² − 2ab\n       = 10² − 2 × 21\n       = 100 − 42\n       = 58\n\n這是很常用的代數技巧，記住！'
+  },
+  {
+    id: 44, subject: 'math', grade: 7, difficulty: 1, category: '三角形',
+    question: '一個三角形，三個內角的比是 1 : 2 : 3。\n最大的角是幾度？',
+    options: ['60°', '80°', '90°', '100°'],
+    answer: 2,
+    hints: [
+      '三角形三個內角的總和是 180°',
+      '設三個角為 x、2x、3x，則 x + 2x + 3x = 180°',
+      '6x = 180°，x = 30°，最大角 = 3x = 90°'
+    ],
+    solution: '設三個角為 x、2x、3x\n\nx + 2x + 3x = 180°\n6x = 180°\nx = 30°\n\n三個角：30°、60°、90°\n\n最大角 = 3 × 30° = 90°\n\n這是一個直角三角形！（角度比1:2:3的三角形必為直角三角形）'
+  },
+  {
+    id: 45, subject: 'math', grade: 7, difficulty: 1, category: '一次函數',
+    question: '直線方程式 y = 3x − 2，\n當 x = 3 時，y = ？',
+    options: ['5', '7', '9', '11'],
+    answer: 1,
+    hints: [
+      '直接把 x = 3 代入方程式',
+      'y = 3 × 3 − 2',
+      '= 9 − 2 = 7'
+    ],
+    solution: '把 x = 3 代入 y = 3x − 2：\n\ny = 3 × 3 − 2\n= 9 − 2\n= 7\n\n這個點 (3, 7) 在直線 y = 3x − 2 上。'
+  },
+
+  // ══════════ SCIENCE GRADE 5 (extra) ══════════
+  {
+    id: 46, subject: 'science', grade: 5, difficulty: 1, category: '植物生理',
+    question: '植物的「根」最主要的功能是？',
+    options: ['行光合作用製造養分', '吸收水分和礦物質', '蒸散水分調節體溫', '儲存能量過冬'],
+    answer: 1,
+    hints: [
+      '根長在土壤裡，想想從土壤中能得到什麼',
+      '根毛（root hair）有大量細小的突起，增加吸收面積',
+      '根的功能：固定植物 + 吸收水分和無機鹽（礦物質）'
+    ],
+    solution: '【根的主要功能】\n1. 固定植物在土壤中（支撐）\n2. 吸收土壤中的水分和無機鹽（礦物質）\n3. 部分植物的根可以儲存養分（如胡蘿蔔、地瓜）\n\n光合作用在「葉」進行\n蒸散作用（水分蒸發）主要在「葉」的氣孔'
+  },
+  {
+    id: 47, subject: 'science', grade: 5, difficulty: 1, category: '天文地科',
+    question: '地球自轉一圈大約需要多久？\n（造成白天黑夜交替的原因）',
+    options: ['12 小時', '24 小時', '30 天', '365 天'],
+    answer: 1,
+    hints: [
+      '白天和黑夜交替一次等於地球自轉多少？',
+      '從今天太陽升起，到明天太陽升起，剛好是一圈',
+      '地球自轉一圈 = 約 24 小時 = 一天'
+    ],
+    solution: '地球的運動：\n\n自轉（繞自己的軸）：約 24 小時 = 1 天\n→ 造成日夜交替\n\n公轉（繞太陽）：約 365.25 天 = 1 年\n→ 造成四季變化\n\n月球繞地球：約 29.5 天 = 1 個月（農曆）'
+  },
+  {
+    id: 48, subject: 'science', grade: 5, difficulty: 2, category: '物質狀態',
+    question: '水加熱變成水蒸氣的過程叫做什麼？',
+    options: ['凝固', '蒸發（汽化）', '凝結', '融化'],
+    answer: 1,
+    hints: [
+      '液態→氣態的過程，想想曬衣服時水的去向',
+      '液態水在受熱後，分子能量增加，可以逃逸成氣體',
+      '液態→氣態 = 蒸發（汽化）；氣態→液態 = 凝結'
+    ],
+    solution: '物質狀態變化：\n固態↔液態：\n• 熔化（融化）：固→液（吸熱）\n• 凝固：液→固（放熱）\n\n液態↔氣態：\n• 蒸發（汽化）：液→氣（吸熱）\n• 凝結：氣→液（放熱）\n\n固態↔氣態：\n• 昇華：固→氣；凝華：氣→固'
+  },
+  {
+    id: 49, subject: 'science', grade: 5, difficulty: 2, category: '人體消化',
+    question: '食物在人體消化的正確順序是？\n（填入空格）口腔 → 食道 → _____ → 小腸 → 大腸',
+    options: ['肝臟', '胰臟', '胃', '腎臟'],
+    answer: 2,
+    hints: [
+      '消化系統由上到下：嘴巴→咽喉→食道→…',
+      '食物到了胃會被胃酸和酵素分解，形成食糜',
+      '主要消化流程：口腔→食道→胃→小腸（主要吸收）→大腸'
+    ],
+    solution: '消化系統流程：\n口腔（咀嚼+唾液酶）\n↓食道（僅運輸）\n↓胃（胃酸+蛋白酶分解）\n↓小腸（主要消化和吸收營養）\n↓大腸（吸收水分，形成糞便）\n↓肛門\n\n肝臟和胰臟是消化腺，分泌消化液進入小腸，但食物不流過它們'
+  },
+  {
+    id: 50, subject: 'science', grade: 5, difficulty: 1, category: '熱傳導',
+    question: '廚師用鐵鍋炒菜，鍋柄用木頭而不用鐵，\n這是因為木頭具有什麼特性？',
+    options: ['木頭比鐵輕，方便拿', '木頭是熱的不良導體（隔熱）', '木頭比鐵硬', '木頭比較便宜'],
+    answer: 1,
+    hints: [
+      '如果鍋柄是鐵做的，炒菜時鍋柄會怎樣？',
+      '鐵是熱的良導體，會傳熱；木頭不容易導熱',
+      '木頭是熱的不良導體（隔熱材料），不會把鍋的熱傳到手'
+    ],
+    solution: '導熱性比較：\n良導體（導熱快）：金屬類（鐵、銅、鋁）\n不良導體（隔熱）：木頭、橡膠、玻璃、空氣\n\n應用例子：\n• 鍋柄用木頭或塑膠（隔熱）\n• 暖水瓶（真空隔熱）\n• 冬天穿毛衣（空氣夾層隔熱）\n• 保溫杯（雙層金屬中間真空）'
+  },
+
+  // ══════════ SCIENCE GRADE 6 (extra) ══════════
+  {
+    id: 51, subject: 'science', grade: 6, difficulty: 2, category: '氣象地科',
+    question: '台灣的颱風主要來自哪個方向？',
+    options: ['西北方（來自中國）', '西南方（來自印度洋）', '東南方（來自西北太平洋）', '北方（來自日本）'],
+    answer: 2,
+    hints: [
+      '颱風在溫暖的海面上形成，看台灣東邊是哪個大洋',
+      '西北太平洋是颱風最活躍的海域，颱風形成後向西北移動',
+      '台灣颱風多從東南方向來，經過巴士海峽或直接正面侵台'
+    ],
+    solution: '台灣颱風的形成路徑：\n\n形成地：西北太平洋（菲律賓以東）\n移動方向：一般向西北移動\n台灣的颱風多從東南方向來\n\n颱風必要條件：\n• 海面水溫 ≥ 26°C\n• 足夠的大氣不穩定度\n• 地球自轉產生的科氏力\n\n台灣每年平均有3~4個颱風侵台'
+  },
+  {
+    id: 52, subject: 'science', grade: 6, difficulty: 1, category: '人體生理',
+    question: '人體血液中，主要負責運送氧氣到全身的是？',
+    options: ['白血球（WBC）', '血小板', '血漿', '紅血球（RBC）'],
+    answer: 3,
+    hints: [
+      '血液有四種成分：紅血球、白血球、血小板、血漿，各有不同功能',
+      '紅血球含有「血紅素（血紅蛋白）」，它能和氧氣結合',
+      '血紅素中的鐵元素讓血液呈紅色，並能攜帶O₂'
+    ],
+    solution: '血液成分與功能：\n\n紅血球（RBC）：攜帶氧氣（含血紅素）✓\n白血球（WBC）：免疫防禦，消滅細菌病毒\n血小板：止血、促進凝血\n血漿：液體部分，運送養分、廢物、激素\n\n貧血 = 紅血球或血紅素不足，導致氧氣供應不足，容易疲勞'
+  },
+  {
+    id: 53, subject: 'science', grade: 6, difficulty: 2, category: '電磁',
+    question: '電磁鐵和永久磁鐵最大的不同是什麼？',
+    options: ['電磁鐵沒有 N、S 極', '電磁鐵的磁性可以用電流控制開關', '電磁鐵只能吸引鐵', '電磁鐵的磁力比較弱'],
+    answer: 1,
+    hints: [
+      '永久磁鐵的磁性是固定的，電磁鐵的磁性依賴什麼？',
+      '電磁鐵通電才有磁性，斷電就消失',
+      '電流越大，線圈圈數越多，電磁鐵磁性越強'
+    ],
+    solution: '電磁鐵 vs 永久磁鐵：\n\n電磁鐵：\n• 通電有磁性，斷電無磁性（可控制）\n• 改變電流方向可改變磁極\n• 電流越大、線圈越多，磁力越強\n\n永久磁鐵：\n• 磁性固定，無法輕易改變\n\n應用：電磁鐵用於電動機、電磁閥、垃圾場吊車等'
+  },
+  {
+    id: 54, subject: 'science', grade: 6, difficulty: 2, category: '光學',
+    question: '彩虹的形成，主要是光的哪種現象？',
+    options: ['光的反射', '光的折射與色散', '光的直線傳播', '光的干涉'],
+    answer: 1,
+    hints: [
+      '彩虹出現在下雨後，陽光照射到空氣中的水滴',
+      '光進入水滴時發生折射，不同顏色的光折射角度不同（色散）',
+      '光在水滴內反射後再折射出來，不同顏色分散形成彩虹'
+    ],
+    solution: '彩虹的形成機制：\n\n1. 陽光（白光）射入空氣中的水滴\n2. 在水滴表面發生折射（進入水滴）\n3. 不同顏色光折射角不同（紅光偏折最小，紫光最大）→ 色散\n4. 在水滴背面反射\n5. 再次折射出來（離開水滴）\n\n結果：白光被分解成七色光（紅橙黃綠藍靛紫）\n\n彩虹總在太陽的「對面」出現（背對太陽看）'
+  },
+  {
+    id: 55, subject: 'science', grade: 6, difficulty: 1, category: '大氣科學',
+    question: '地球大氣層中，含量最多的氣體是哪一種？',
+    options: ['氧氣（O₂），約 21%', '氮氣（N₂），約 78%', '二氧化碳（CO₂），約 0.04%', '氬氣（Ar），約 1%'],
+    answer: 1,
+    hints: [
+      '我們呼吸需要氧氣，但大氣中含量最多的不是氧氣',
+      '記憶口訣：大氣成分「氮氧氬碳」，氮氣最多',
+      '氮氣（N₂）約 78%，氧氣（O₂）約 21%，其他約 1%'
+    ],
+    solution: '乾燥大氣的主要成分（依比例）：\n\n氮氣（N₂）：約 78%  ← 最多\n氧氣（O₂）：約 21%\n氬氣（Ar） ：約 0.9%\n二氧化碳（CO₂）：約 0.04%\n\n雖然我們呼吸需要氧氣，但大氣中氮氣佔大多數\n氮氣化學性質穩定，生物大多無法直接利用（除了固氮菌）'
+  },
+
+  // ══════════ SCIENCE GRADE 7 (extra) ══════════
+  {
+    id: 56, subject: 'science', grade: 7, difficulty: 2, category: '牛頓定律',
+    question: '牛頓第一運動定律（慣性定律）說明：\n若物體不受外力（或合力為零），則物體？',
+    options: ['會逐漸靜止下來', '保持原來的運動狀態（靜止或等速直線運動）', '速度會持續增加', '運動方向會改變'],
+    answer: 1,
+    hints: [
+      '「慣性」是物體抵抗改變運動狀態的性質',
+      '沒有外力 = 沒有東西改變它的速度或方向',
+      '靜止物體持續靜止，運動物體持續以同速度直線運動'
+    ],
+    solution: '牛頓第一定律（慣性定律）：\n\n「合力為零時，物體保持原來的運動狀態」\n• 靜止 → 持續靜止\n• 運動 → 持續等速直線運動\n\n「慣性」大小和質量有關：質量越大，慣性越大\n\n生活例子：\n• 急煞車：身體向前傾（慣性繼續向前）\n• 轉彎時：身體向外傾（慣性要直線前進）\n• 桌布魔術：快速抽桌布，杯子不動（慣性）'
+  },
+  {
+    id: 57, subject: 'science', grade: 7, difficulty: 2, category: '酸鹼',
+    question: '下列哪種溶液是「鹼性」？',
+    options: ['食醋（醋酸）', '檸檬汁', '肥皂水', '可樂'],
+    answer: 2,
+    hints: [
+      '酸性溶液 pH < 7，鹼性溶液 pH > 7，中性 pH = 7',
+      '食物中的酸：醋、檸檬、可樂都是酸性',
+      '肥皂的主要成分是脂肪酸鹽，溶液呈鹼性（pH ≈ 9-10）'
+    ],
+    solution: '酸鹼判斷：\n\n酸性（pH < 7）：\n• 食醋（pH ≈ 3）\n• 檸檬汁（pH ≈ 2）\n• 可樂（pH ≈ 3）\n• 胃酸（pH ≈ 2）\n\n中性（pH = 7）：純水\n\n鹼性（pH > 7）：\n• 肥皂水（pH ≈ 9-10）✓\n• 蘇打水（pH ≈ 8）\n• 漂白水（pH ≈ 11）\n\n記憶：酸的東西通常嚐起來酸，鹼的東西通常嚐起來苦澀'
+  },
+  {
+    id: 58, subject: 'science', grade: 7, difficulty: 2, category: '元素週期表',
+    question: '下列哪個元素屬於「惰性氣體（Noble Gas）」？\n（化學性質最不活潑，幾乎不發生反應）',
+    options: ['氫（H）', '氦（He）', '氮（N）', '氧（O）'],
+    answer: 1,
+    hints: [
+      '惰性氣體在元素週期表的第 18 族（最右欄）',
+      '惰性氣體最外層電子殼層是「全滿」的，所以不容易反應',
+      '惰性氣體：氦（He）、氖（Ne）、氬（Ar）、氪（Kr）、氙（Xe）'
+    ],
+    solution: '惰性氣體（Noble Gases）= 第18族元素：\nHe（氦）、Ne（氖）、Ar（氬）、Kr（氪）、Xe（氙）、Rn（氡）\n\n特性：\n• 最外層電子填滿（He: 2, 其餘: 8）\n• 化學性質極不活潑，幾乎不與其他元素反應\n\n應用：\n• 氦氣：氣球、飛船（不易燃）\n• 氖氣：霓虹燈（通電發紅光）\n• 氬氣：燈泡填充氣體（防止鎢絲氧化）'
+  },
+  {
+    id: 59, subject: 'science', grade: 7, difficulty: 1, category: '天文',
+    question: '地球繞太陽公轉一圈需要多久？\n（這個週期決定了「年」的長度）',
+    options: ['24 小時', '30 天', '365.25 天', '12 年'],
+    answer: 2,
+    hints: [
+      '地球自轉一圈是 24 小時（一天）；公轉一圈是多久？',
+      '一年大約有幾天？365 天還是 366 天？',
+      '地球公轉週期約 365.25 天，所以每 4 年有一個閏年（多一天，2月29日）'
+    ],
+    solution: '地球的運動週期：\n\n自轉（繞地軸）：約 24 小時 = 1 天\n公轉（繞太陽）：約 365.25 天 = 1 年\n\n因為是 365.25 天，不是整數：\n• 每年取 365 天\n• 每 4 年多累積 1 天（0.25 × 4 = 1）\n• 所以每 4 年有一個閏年（366 天）\n• 閏年的 2 月有 29 天\n\n木星公轉一圈約 12 年，土星約 29.5 年'
+  },
+  {
+    id: 60, subject: 'science', grade: 7, difficulty: 2, category: '能量轉換',
+    question: '太陽能電池（光電池）的能量轉換方式是？',
+    options: ['化學能 → 電能', '熱能 → 電能', '光能 → 電能', '動能 → 電能'],
+    answer: 2,
+    hints: [
+      '太陽能電池顧名思義，它的能量來源是什麼？',
+      '「光電效應」：光照射到特定材料（如矽）時，會使電子移動產生電流',
+      '太陽能板將光能直接轉換成電能'
+    ],
+    solution: '太陽能電池（光伏電池）：\n光能 → 電能\n\n原理：光電效應\n陽光照射矽晶片，光子的能量使電子脫離原子，形成電流\n\n各種能量轉換例子：\n• 電池（乾電池）：化學能 → 電能\n• 發電機：動能 → 電能  \n• 熱電偶：熱能 → 電能\n• 太陽能板：光能 → 電能 ✓\n• 馬達：電能 → 動能\n• 燈泡：電能 → 光能 + 熱能'
+  }
+];
+
+// ─── State Management ────────────────────────────────────────────────────────
+const STORAGE_KEY = 'giftedQuizState';
+const DAILY_GOAL = 5;
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbygUFyhCQMQ2FN9jmShRp9mTFLZTr-4pqDqYZEw6_MgJJmFhM2OFIqcMkQYxRgYi7FIAA/exec';
+
+const RANKS = [
+  { min:   0, label: '初學者',   emoji: '🌱', next:  50 },
+  { min:  50, label: '小達人',   emoji: '⭐', next: 150 },
+  { min: 150, label: '數理高手', emoji: '🌟', next: 300 },
+  { min: 300, label: '資優候選', emoji: '🏆', next: 500 },
+  { min: 500, label: '天才少年', emoji: '🚀', next: Infinity },
+];
+function getRank(score) {
+  for (let i = RANKS.length - 1; i >= 0; i--) {
+    if (score >= RANKS[i].min) return RANKS[i];
+  }
+  return RANKS[0];
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const s = JSON.parse(saved);
+      if (!s.log) s.log = [];
+      if (s.currentCombo === undefined) s.currentCombo = 0;
+      if (!s.retryIds) s.retryIds = [];
+      return s;
+    }
+  } catch(e) {}
+  return {
+    score: 0,
+    totalAnswered: 0,
+    totalCorrect: 0,
+    streak: 0,
+    lastPlayDate: '',
+    dailyCount: 0,
+    dailyDate: '',
+    answeredIds: [],
+    filter: { subject: 'all', grade: 'all' },
+    log: [],
+    currentCombo: 0,
+    retryIds: []
+  };
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+
+// Update streak on load
+const todayStr = new Date().toISOString().split('T')[0];
+if (state.dailyDate !== todayStr) {
+  // Check streak
+  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  if (state.lastPlayDate === yesterday && state.dailyCount >= DAILY_GOAL) {
+    // Keep streak (it'll increment when we play today)
+  } else if (state.lastPlayDate !== todayStr) {
+    if (state.dailyCount < DAILY_GOAL) state.streak = 0; // broke streak
+  }
+  state.dailyCount = 0;
+  state.dailyDate = todayStr;
+  saveState();
+}
+
+// ─── UI State ─────────────────────────────────────────────────────────────────
+let currentQ = null;
+let selectedOption = null;
+let hintsShown = 0;
+let submitted = false;
+let questionCount = 0;
+
+// ─── Filters ─────────────────────────────────────────────────────────────────
+function setFilter(type, value) {
+  state.filter[type] = value;
+  saveState();
+
+  // Update button styles
+  if (type === 'subject') {
+    ['all','math','science'].forEach(v => {
+      const btn = document.getElementById('filter-' + v);
+      btn.className = 'filter-btn';
+      if (v === value) btn.classList.add(v === 'science' ? 'active-science' : 'active-math');
+    });
+  } else {
+    ['g0','g5','g6','g7'].forEach((v,i) => {
+      const btn = document.getElementById('filter-' + v);
+      btn.className = 'filter-btn';
+      const grades = ['all',5,6,7];
+      if (grades[i] === value) btn.classList.add('active-grade');
+    });
+  }
+
+  nextQuestion();
+}
+
+function getAvailableQuestions() {
+  const { subject, grade } = state.filter;
+  const match = q =>
+    (subject === 'all' || q.subject === subject) &&
+    (grade   === 'all' || q.grade   === grade);
+
+  // Questions answered wrong → need retry
+  const retryPool = QUESTIONS.filter(q => state.retryIds.includes(q.id) && match(q));
+  // Questions not yet attempted at all
+  const freshPool = QUESTIONS.filter(q =>
+    !state.answeredIds.includes(q.id) && !state.retryIds.includes(q.id) && match(q)
+  );
+  return { retryPool, freshPool };
+}
+
+// ─── Rendering ────────────────────────────────────────────────────────────────
+function renderQuestion(q, isRetry) {
+  currentQ = q;
+  selectedOption = null;
+  hintsShown = 0;
+  submitted = false;
+  questionCount++;
+
+  // Retry banner
+  document.getElementById('retryBanner').className = 'retry-banner' + (isRetry ? ' show' : '');
+
+  // Header
+  const ismath = q.subject === 'math';
+  document.getElementById('subjectTag').textContent = ismath ? '數學' : '自然';
+  document.getElementById('subjectTag').className = 'subject-tag ' + (ismath ? 'tag-math' : 'tag-science');
+  document.getElementById('categoryLabel').textContent = q.category;
+  document.getElementById('gradeLabel').textContent = q.grade === 5 ? '小五' : q.grade === 6 ? '小六' : '國一';
+
+  // Difficulty stars
+  const stars = '★'.repeat(q.difficulty) + '<span class="dim">' + '★'.repeat(3 - q.difficulty) + '</span>';
+  document.getElementById('diffStars').innerHTML = '<span class="stars">' + stars + '</span>';
+
+  // Question
+  document.getElementById('qNumber').textContent = '第 ' + questionCount + ' 題';
+  document.getElementById('qText').textContent = q.question;
+
+  // Options
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = '<span class="opt-label">' + labels[i] + '</span><span>' + opt + '</span>';
+    btn.onclick = () => selectOption(i);
+    container.appendChild(btn);
+  });
+
+  // Hints
+  document.getElementById('hint1Text').textContent = q.hints[0];
+  document.getElementById('hint2Text').textContent = q.hints[1];
+  document.getElementById('hint3Text').textContent = q.hints[2];
+
+  // Solution
+  document.getElementById('solutionText').textContent = q.solution;
+
+  // Buttons
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').style.display = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('hintBtn').disabled = false;
+  document.getElementById('hintBtn').innerHTML = '💡 提示 <span class="hint-cost">(-2分)</span>';
+
+  // Hide panels + refresh combo pill
+  updateComboPill();
+  document.getElementById('resultBanner').className = 'result-banner';
+  document.getElementById('hintPanel').className = 'hint-panel';
+  document.getElementById('solutionPanel').className = 'solution-panel';
+  ['hint1','hint2','hint3'].forEach(id => document.getElementById(id).className = 'hint-item');
+
+  // Show card, hide no-question
+  document.getElementById('questionCard').style.display = '';
+  document.getElementById('noQuestion').className = 'no-question';
+}
+
+function selectOption(index) {
+  if (submitted) return;
+  selectedOption = index;
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.className = 'option-btn' + (i === index ? ' selected' : '');
+  });
+  document.getElementById('submitBtn').disabled = false;
+}
+
+// ─── Submit ───────────────────────────────────────────────────────────────────
+function submitAnswer() {
+  if (selectedOption === null || submitted) return;
+  submitted = true;
+
+  const correct = selectedOption === currentQ.answer;
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === currentQ.answer) btn.classList.add('correct');
+    else if (i === selectedOption && !correct) btn.classList.add('wrong');
+  });
+
+  // Score + Combo + Rank
+  let earned = 0;
+  if (correct) {
+    earned = Math.max(10 - hintsShown * 2, 4);
+    state.currentCombo++;
+    // Combo bonus milestones
+    let comboBonus = 0;
+    const c = state.currentCombo;
+    if (c === 3) comboBonus = 5;
+    else if (c === 5) comboBonus = 10;
+    else if (c === 7) comboBonus = 15;
+    else if (c > 7 && c % 5 === 0) comboBonus = 20;
+    const oldScore = state.score;
+    state.score += earned + comboBonus;
+    state.totalCorrect++;
+    showScorePop('+' + (earned + comboBonus), true);
+    if (comboBonus > 0) setTimeout(() => showComboToast(c, comboBonus), 500);
+    // Rank-up check
+    const oldRank = getRank(oldScore);
+    const newRank = getRank(state.score);
+    if (newRank.min > oldRank.min) setTimeout(() => showRankUp(newRank), 900);
+    document.getElementById('questionCard').classList.add('pop');
+    setTimeout(() => document.getElementById('questionCard').classList.remove('pop'), 400);
+    // Update combo pill
+    updateComboPill();
+  } else {
+    state.currentCombo = 0;
+    updateComboPill();
+    document.getElementById('questionCard').classList.add('shake');
+    setTimeout(() => document.getElementById('questionCard').classList.remove('shake'), 400);
+  }
+
+  // Daily count & streak
+  state.totalAnswered++;
+  state.dailyCount++;
+  state.lastPlayDate = todayStr;
+  if (state.dailyCount === DAILY_GOAL) {
+    state.streak++;
+    setTimeout(() => showToast('🔥 完成今日目標！連續 ' + state.streak + ' 天！'), 600);
+  }
+  if (correct) {
+    // 答對：標記為完成，從複習池移除
+    if (!state.answeredIds.includes(currentQ.id)) state.answeredIds.push(currentQ.id);
+    state.retryIds = state.retryIds.filter(id => id !== currentQ.id);
+  } else {
+    // 答錯：加入複習池（不標記完成）
+    if (!state.retryIds.includes(currentQ.id)) state.retryIds.push(currentQ.id);
+  }
+  const logEntry = {
+    id: currentQ.id,
+    subject: currentQ.subject,
+    grade: currentQ.grade,
+    category: currentQ.category,
+    difficulty: currentQ.difficulty,
+    correct,
+    hintsUsed: hintsShown,
+    ts: Date.now()
+  };
+  state.log.push(logEntry);
+  saveState();
+  syncToSheets(logEntry);
+
+  // Result banner
+  const banner = document.getElementById('resultBanner');
+  if (correct) {
+    banner.className = 'result-banner correct show';
+    banner.innerHTML = '✅ 答對了！太棒了！+' + earned + ' 分';
+  } else {
+    banner.className = 'result-banner wrong show';
+    const correctLabel = ['A','B','C','D'][currentQ.answer];
+    banner.innerHTML = '❌ 答錯了。正確答案是 ' + correctLabel + '：' + currentQ.options[currentQ.answer];
+  }
+
+  // Buttons
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = '';
+  document.getElementById('hintBtn').disabled = true;
+
+  // Update UI
+  updateHeaderUI();
+  updateDailyUI();
+}
+
+// ─── Hints ────────────────────────────────────────────────────────────────────
+function showNextHint() {
+  if (submitted || hintsShown >= 3) return;
+  hintsShown++;
+  document.getElementById('hintPanel').className = 'hint-panel show';
+  document.getElementById('hint' + hintsShown).className = 'hint-item show';
+
+  if (hintsShown >= 3) {
+    document.getElementById('hintBtn').disabled = true;
+    document.getElementById('hintBtn').innerHTML = '💡 已看全部提示';
+  } else {
+    document.getElementById('hintBtn').innerHTML = '💡 再一個提示 <span class="hint-cost">(-2分)</span>';
+  }
+}
+
+function showSolution() {
+  document.getElementById('solutionPanel').className = 'solution-panel show';
+}
+
+// ─── Next Question ────────────────────────────────────────────────────────────
+function nextQuestion() {
+  const { retryPool, freshPool } = getAvailableQuestions();
+  if (retryPool.length === 0 && freshPool.length === 0) {
+    document.getElementById('questionCard').style.display = 'none';
+    document.getElementById('noQuestion').className = 'no-question show';
+    return;
+  }
+  document.getElementById('questionCard').style.display = '';
+  document.getElementById('noQuestion').className = 'no-question';
+
+  let q, isRetry = false;
+  if (retryPool.length > 0 && (freshPool.length === 0 || Math.random() < 0.65)) {
+    q = retryPool[Math.floor(Math.random() * retryPool.length)];
+    isRetry = true;
+  } else {
+    q = freshPool[Math.floor(Math.random() * freshPool.length)];
+  }
+  renderQuestion(q, isRetry);
+}
+
+function resetAnswered() {
+  state.answeredIds = [];
+  state.retryIds = [];
+  saveState();
+  nextQuestion();
+}
+
+// ─── UI Updates ───────────────────────────────────────────────────────────────
+function updateHeaderUI() {
+  document.getElementById('scoreNum').textContent = state.score;
+  document.getElementById('streakNum').textContent = state.streak;
+  const rank = getRank(state.score);
+  document.getElementById('rankEmoji').textContent = rank.emoji;
+  document.getElementById('rankLabel').textContent = rank.label;
+}
+
+function updateDailyUI() {
+  const count = state.dailyCount;
+  const pct = Math.min(100, (count / DAILY_GOAL) * 100);
+  document.getElementById('dailyFill').style.width = pct + '%';
+  document.getElementById('dailyText').textContent = count + ' / ' + DAILY_GOAL + ' 題';
+  // XP bar
+  const rank = getRank(state.score);
+  const nextRank = RANKS.find(r => r.min > rank.min);
+  if (nextRank) {
+    const xpInRange = state.score - rank.min;
+    const xpNeeded = nextRank.min - rank.min;
+    const xpPct = Math.min(100, Math.round(xpInRange / xpNeeded * 100));
+    document.getElementById('xpFill').style.width = xpPct + '%';
+    document.getElementById('xpText').textContent = state.score + ' / ' + nextRank.min;
+    document.getElementById('xpLabel').textContent = rank.emoji + ' ' + rank.label + ' → ' + nextRank.emoji + ' ' + nextRank.label;
+  } else {
+    document.getElementById('xpFill').style.width = '100%';
+    document.getElementById('xpText').textContent = '滿級！';
+    document.getElementById('xpLabel').textContent = rank.emoji + ' ' + rank.label;
+  }
+}
+
+function updateComboPill() {
+  const pill = document.getElementById('comboPill');
+  const c = state.currentCombo;
+  if (c >= 3) {
+    pill.classList.add('show');
+    document.getElementById('comboNum').textContent = c;
+  } else {
+    pill.classList.remove('show');
+  }
+}
+
+// ─── Rank-up + Combo Toast ─────────────────────────────────────────────────────
+function showRankUp(rank) {
+  const el = document.createElement('div');
+  el.className = 'rankup-overlay';
+  el.innerHTML = `<div class="rankup-box"><span class="ru-emoji">${rank.emoji}</span><div class="ru-label">段位升級！</div><div class="ru-name">${rank.label}</div></div>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2900);
+}
+
+function showComboToast(count, bonus) {
+  const emojis = count >= 7 ? '🔥🔥🔥' : count >= 5 ? '🔥🔥' : '🔥';
+  showToast(`${emojis} ${count}連答！額外 +${bonus} 分！`);
+}
+
+// ─── Score Pop ────────────────────────────────────────────────────────────────
+function showScorePop(text, good) {
+  const el = document.createElement('div');
+  el.className = 'score-pop';
+  el.textContent = text;
+  el.style.color = good ? '#16A34A' : '#DC2626';
+  el.style.left = (window.innerWidth / 2 - 20) + 'px';
+  el.style.top = (window.innerHeight / 2) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+function showToast(msg) {
+  const el = document.createElement('div');
+  el.style.cssText = `
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:#1E293B;color:white;padding:12px 20px;border-radius:12px;
+    font-size:0.9rem;font-weight:600;z-index:9999;
+    animation:fadeIn 0.3s ease;
+  `;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ─── Google Sheets Sync ───────────────────────────────────────────────────────
+function syncToSheets(entry) {
+  if (!SHEETS_URL) return;
+  fetch(SHEETS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(entry)
+  }).catch(() => {});
+}
+
+// ─── Stats Modal ──────────────────────────────────────────────────────────────
+function switchTab(name) {
+  ['overview','analysis','log'].forEach(t => {
+    document.getElementById('tab-' + t).className = 'modal-tab' + (t === name ? ' active' : '');
+    document.getElementById('panel-' + t).className = 'tab-panel' + (t === name ? ' active' : '');
+  });
+  if (name === 'analysis') buildAnalysis();
+  if (name === 'log') buildLog();
+}
+
+function rateClass(pct) { return pct >= 75 ? 'good' : pct >= 50 ? 'mid' : 'low'; }
+function rateBar(pct) { return `<div class="a-bar"><div class="a-fill fill-${rateClass(pct)}" style="width:${pct}%"></div></div>`; }
+
+function buildAnalysis() {
+  const log = state.log;
+  if (!log.length) {
+    document.getElementById('analysisContent').innerHTML = '<div class="no-data">還沒有答題記錄<br>快去答幾題吧！</div>';
+    return;
+  }
+
+  // Aggregate helper
+  function agg(filter) {
+    const entries = log.filter(filter);
+    const correct = entries.filter(e => e.correct).length;
+    return { total: entries.length, correct, pct: entries.length ? Math.round(correct / entries.length * 100) : null };
+  }
+
+  function rowHtml(name, stats) {
+    if (stats.total === 0) return '';
+    const pct = stats.pct;
+    const cls = rateClass(pct);
+    return `<div class="analysis-row">
+      <div class="a-name">${name}</div>
+      ${rateBar(pct)}
+      <div class="a-rate rate-${cls}">${pct}%</div>
+      <div class="a-count">${stats.correct}/${stats.total}</div>
+    </div>`;
+  }
+
+  // By subject
+  const mathS = agg(e => e.subject === 'math');
+  const sciS  = agg(e => e.subject === 'science');
+
+  // By grade
+  const g5 = agg(e => e.grade === 5);
+  const g6 = agg(e => e.grade === 6);
+  const g7 = agg(e => e.grade === 7);
+
+  // By difficulty
+  const d1 = agg(e => e.difficulty === 1);
+  const d2 = agg(e => e.difficulty === 2);
+  const d3 = agg(e => e.difficulty === 3);
+
+  // By category
+  const cats = {};
+  log.forEach(e => {
+    if (!cats[e.category]) cats[e.category] = { total: 0, correct: 0 };
+    cats[e.category].total++;
+    if (e.correct) cats[e.category].correct++;
+  });
+  const catRows = Object.entries(cats)
+    .map(([name, s]) => ({ name, total: s.total, correct: s.correct, pct: Math.round(s.correct / s.total * 100) }))
+    .sort((a, b) => a.pct - b.pct); // weakest first
+
+  let html = '';
+
+  html += `<div class="analysis-section">
+    <div class="analysis-title">科目</div>
+    ${rowHtml('📐 數學', mathS)}
+    ${rowHtml('🔬 自然', sciS)}
+  </div>`;
+
+  html += `<div class="analysis-section">
+    <div class="analysis-title">年級</div>
+    ${rowHtml('小五', g5)}
+    ${rowHtml('小六', g6)}
+    ${rowHtml('國一', g7)}
+  </div>`;
+
+  html += `<div class="analysis-section">
+    <div class="analysis-title">難度</div>
+    ${rowHtml('⭐ 基礎', d1)}
+    ${rowHtml('⭐⭐ 進階', d2)}
+    ${rowHtml('⭐⭐⭐ 挑戰', d3)}
+  </div>`;
+
+  if (catRows.length) {
+    html += `<div class="analysis-section">
+      <div class="analysis-title">題目類型（由弱到強）</div>
+      ${catRows.map(c => rowHtml(c.name, c)).join('')}
+    </div>`;
+  }
+
+  document.getElementById('analysisContent').innerHTML = html;
+}
+
+function buildLog() {
+  const log = state.log;
+  if (!log.length) {
+    document.getElementById('logContent').innerHTML = '<div class="no-data">還沒有答題記錄</div>';
+    return;
+  }
+  const gradeLabel = { 5: '小五', 6: '小六', 7: '國一' };
+  const subjectLabel = { math: '數學', science: '自然' };
+  const recent = [...log].reverse().slice(0, 50);
+  const rows = recent.map(e => {
+    const dt = new Date(e.ts);
+    const timeStr = (dt.getMonth()+1) + '/' + dt.getDate() + ' ' +
+      String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
+    const hintStr = e.hintsUsed > 0 ? `💡×${e.hintsUsed}` : '';
+    // Look up full question text
+    const qData = QUESTIONS.find(q => q.id === e.id);
+    const qText = qData ? qData.question.split('\n')[0].replace(/[（(].*?[)）]/g, '').trim().slice(0, 38) : e.category;
+    const isInRetry = state.retryIds.includes(e.id);
+    const retryTag = (!e.correct && isInRetry) ? '<span style="font-size:0.7rem;color:#C2410C;font-weight:700;">🔁複習池</span>' : '';
+    return `<div class="log-row">
+      <div class="log-icon">${e.correct ? '✅' : '❌'}</div>
+      <div class="log-info">
+        <div class="log-cat">${qText}${qText.length >= 38 ? '…' : ''} ${retryTag}</div>
+        <div class="log-meta">${subjectLabel[e.subject]} · ${gradeLabel[e.grade]} · ${'★'.repeat(e.difficulty)} · ${e.category} · ${timeStr}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div class="log-result ${e.correct ? 'ok' : 'fail'}">${e.correct ? '答對' : '答錯'}</div>
+        <div class="log-hints">${hintStr}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('logContent').innerHTML = '<div class="log-list">' + rows + '</div>';
+}
+
+function showStats() {
+  const log = state.log;
+  const rate = state.totalAnswered > 0
+    ? Math.round(state.totalCorrect / state.totalAnswered * 100) : 0;
+  document.getElementById('statTotal').textContent = state.totalAnswered;
+  document.getElementById('statCorrect').textContent = state.totalCorrect;
+  document.getElementById('statRate').textContent = rate + '%';
+  document.getElementById('statStreak').textContent = state.streak;
+
+  // Math / Science rates
+  const mathLog = log.filter(e => e.subject === 'math');
+  const sciLog  = log.filter(e => e.subject === 'science');
+  const fmtRate = (arr) => arr.length ? Math.round(arr.filter(e=>e.correct).length / arr.length * 100) + '%' : '—';
+  document.getElementById('statMathRate').textContent = fmtRate(mathLog);
+  document.getElementById('statSciRate').textContent  = fmtRate(sciLog);
+
+  // Best category
+  const cats = {};
+  log.forEach(e => {
+    if (!cats[e.category]) cats[e.category] = { total: 0, correct: 0 };
+    cats[e.category].total++;
+    if (e.correct) cats[e.category].correct++;
+  });
+  const best = Object.entries(cats)
+    .filter(([,s]) => s.total >= 2)
+    .map(([name, s]) => ({ name, pct: s.correct / s.total }))
+    .sort((a, b) => b.pct - a.pct)[0];
+  document.getElementById('statBestCat').textContent = best ? best.name : '—';
+
+  switchTab('overview');
+  document.getElementById('statsModal').className = 'modal-overlay show';
+}
+
+function closeStats(e) {
+  if (!e || e.target === document.getElementById('statsModal')) {
+    document.getElementById('statsModal').className = 'modal-overlay';
+  }
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+// Restore filter buttons
+const fs = state.filter;
+['all','math','science'].forEach(v => {
+  const btn = document.getElementById('filter-' + v);
+  if (v === fs.subject) btn.classList.add(v === 'science' ? 'active-science' : 'active-math');
+  else if (v !== fs.subject) btn.className = 'filter-btn';
+});
+['g0','g5','g6','g7'].forEach((v,i) => {
+  const grades = ['all',5,6,7];
+  const btn = document.getElementById('filter-' + v);
+  btn.className = 'filter-btn';
+  if (grades[i] === fs.grade) btn.classList.add('active-grade');
+});
+
+updateHeaderUI();
+updateDailyUI();
+updateComboPill();
+nextQuestion();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

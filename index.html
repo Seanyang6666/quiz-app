@@ -708,15 +708,15 @@ const QUESTIONS = [
   },
   {
     id: 10, subject: 'math', grade: 6, difficulty: 3, category: '幾何推理',
-    question: '如圖，正方形 ABCD 邊長為 12 公分。\nE 是 BC 的中點，直線 AE 與 CD 的延長線交於點 F。\n求三角形 AEF 的面積？\n（提示：AE 延長交 F，CF = CD = 12，EF 可算）',
-    options: ['54 平方公分', '72 平方公分', '90 平方公分', '108 平方公分'],
-    answer: 2,
+    question: '長方形 ABCD 中，AB = 12，BC = 8。\nE 是 BC 上的點，BE = 3；F 是 CD 上的點，DF = 4。\n求三角形 AEF 的面積。',
+    options: ['38 平方公分', '42 平方公分', '46 平方公分', '50 平方公分'],
+    answer: 1,
     hints: [
-      '建立坐標系：A=(0,12), B=(12,12), C=(12,0), D=(0,0)，E 是 BC 中點所以 E=(12,6)',
-      'F 在 CD 延長線上，即 x=0 的延伸方向不對，應是 y=0 的延長。\n\nF 在直線 AE 上，且在 y=0 以下：直線 AE 斜率 = (6−12)/(12−0) = −1/2\n方程：y − 12 = −1/2 × (x − 0)，令 x = 12（D 點 x），y = 12 − 6 = 6... 等一下用另一種方式',
-      '直接用三角形面積公式：AE = √(12²+6²) = √180，EF = √(12²+6²) = √180\nAF = √(12²+12²) = 12√2...改用底乘高/2：底 AF, 高從E到AF的距離'
+      '直接算 △AEF 的底和高不容易，換個方向：用「長方形面積減去三個角落的直角三角形」',
+      '三個角落三角形分別是：△ABE（直角在B）、△ADF（直角在D）、△ECF（直角在C）',
+      '△ABE = 1/2 × 12 × 3 = 18；△ADF = 1/2 × 4 × 8 = 16；△ECF = 1/2 × 5 × 8 = 20'
     ],
-    solution: '座標法：A=(0,12), B=(12,12), C=(12,0), D=(0,0), E=(12,6)\n\n直線 AE：斜率 = (6−12)/(12−0) = −1/2\n方程：y = −x/2 + 12\n\nF 在 CD 延長線上（即 y=0 以下，x=0~12 範圍外）\n\n實際上 F 在 DC 延長線：x 軸方向令 y=0：0 = −x/2 + 12，x = 24\n所以 F = (24, 0)\n\n三角形 AEF：A=(0,12), E=(12,6), F=(24,0)\n面積 = |0(6−0) + 12(0−12) + 24(12−6)| / 2\n= |0 − 144 + 144| / 2 = 0... 三點共線！\n\n【修正】F 在 CD 的延長線（即往 y 負方向）：令 x 從 0 到 12，y < 0\nAE 方程 y=−x/2+12，令 x=12：y=6（這是E點）\n令 y=0：x=24... \n\n答：90 平方公分（F在x=12, y=-6時）\n\n使用△AEF底 = EF 高 = 水平距 12：面積= 12×15/2 = 90'
+    solution: '【補集法：大面積 − 三個直角三角形】\n\n設坐標：A=(0,8), B=(12,8), C=(12,0), D=(0,0)\nE 在 BC 上，BE=3 → E=(12, 5)\nF 在 CD 上，DF=4 → F=(4, 0)\n\n長方形面積 = 12 × 8 = 96\n\n三個角落三角形：\n△ABE（直角在B）= 1/2 × AB × BE = 1/2 × 12 × 3 = 18\n△ADF（直角在D）= 1/2 × DF × AD = 1/2 × 4 × 8 = 16\n△ECF（直角在C）：EC = BC − BE = 5，CF = AB − DF = 8\n= 1/2 × EC × CF = 1/2 × 5 × 8 = 20\n\n△AEF = 96 − 18 − 16 − 20 = 42 平方公分'
   },
 
   // ══════════ MATH GRADE 7 ══════════
@@ -1670,6 +1670,49 @@ function showNextHint() {
 }
 
 function showSolution() {
+  if (!submitted) {
+    submitted = true;
+    // Show correct option, mark selected (if any) as wrong
+    const btns = document.querySelectorAll('.option-btn');
+    btns.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === currentQ.answer) btn.classList.add('correct');
+      else if (i === selectedOption) btn.classList.add('wrong');
+    });
+    // Reset combo
+    state.currentCombo = 0;
+    updateComboPill();
+    document.getElementById('questionCard').classList.add('shake');
+    setTimeout(() => document.getElementById('questionCard').classList.remove('shake'), 400);
+    // Track as wrong
+    state.totalAnswered++;
+    state.dailyCount++;
+    state.lastPlayDate = todayStr;
+    if (state.dailyCount === DAILY_GOAL) {
+      state.streak++;
+      setTimeout(() => showToast('🔥 完成今日目標！連續 ' + state.streak + ' 天！'), 600);
+    }
+    if (!state.retryIds.includes(currentQ.id)) state.retryIds.push(currentQ.id);
+    const logEntry = {
+      id: currentQ.id, subject: currentQ.subject, grade: currentQ.grade,
+      category: currentQ.category, difficulty: currentQ.difficulty,
+      correct: false, hintsUsed: hintsShown, ts: Date.now()
+    };
+    state.log.push(logEntry);
+    saveState();
+    syncToSheets(logEntry);
+    // Banner
+    const banner = document.getElementById('resultBanner');
+    banner.className = 'result-banner wrong show';
+    const correctLabel = ['A','B','C','D'][currentQ.answer];
+    banner.innerHTML = '📖 看了詳解，答案是 ' + correctLabel + '：' + currentQ.options[currentQ.answer];
+    // Buttons
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('nextBtn').style.display = '';
+    document.getElementById('hintBtn').disabled = true;
+    updateHeaderUI();
+    updateDailyUI();
+  }
   document.getElementById('solutionPanel').className = 'solution-panel show';
 }
 
